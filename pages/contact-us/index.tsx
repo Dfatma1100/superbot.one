@@ -31,7 +31,7 @@ export default function ContactUsPage() {
         {/* Banner Image as Background */}
         <div className="absolute inset-0 z-0">
           <img
-            src="assets/img/HERO-BG.webp"
+            src="/assets/img/HERO-BG.webp"
             alt="Voice AI That Speaks India."
             className="w-full h-full object-cover opacity-50"
           />
@@ -40,32 +40,32 @@ export default function ContactUsPage() {
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          {/* Left Content */}
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4591ce]/20 text-[#4591ce] text-[10px] font-bold uppercase tracking-widest mb-6 border border-[#4591ce]/30 backdrop-blur-md">
-              <Sparkles size={12} /> Bharat's Sovereign Voice AI
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Left Content */}
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4591ce]/20 text-[#4591ce] text-[10px] font-bold uppercase tracking-widest mb-6 border border-[#4591ce]/30 backdrop-blur-md">
+                <Sparkles size={12} /> Bharat's Sovereign Voice AI
+              </div>
+              <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+                Voice AI That <br />
+                <span className="text-[#4591ce]">Speaks India.</span>
+              </h1>
+              <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+                Built entirely in-house for the 1.4 billion voices of Bharat.
+                Native. Sovereign. Infinite.
+              </p>
             </div>
-            <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
-              Voice AI That <br />
-              <span className="text-[#4591ce]">Speaks India.</span>
-            </h1>
-            <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
-              Built entirely in-house for the 1.4 billion voices of Bharat.
-              Native. Sovereign. Infinite.
-            </p>
-          </div>
-          
-          {/* Right Images */}
-          <div className="hidden lg:block relative">
-            <img
-              src="assets/img/mascot.webp"
-              alt="Voice AI That Speaks India."
-              className="w-full h-auto rounded-lg "
-            />
+
+            {/* Right Images */}
+            <div className="hidden lg:block relative">
+              <img
+                src="/assets/img/mascot.webp"
+                alt="Voice AI That Speaks India."
+                className="w-full h-auto rounded-lg "
+              />
+            </div>
           </div>
         </div>
-      </div>
       </header>
 
       {/* --- MAIN CONTENT (8-4-12 Layout) --- */}

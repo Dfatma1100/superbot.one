@@ -54,7 +54,7 @@ export default function VoiceBotNavbar() {
         { name: 'BFSI', link: '/industries/bfsi', desc: 'Banking, Financial Services & Insurance' },
         { name: 'Education', link: '/industries/education', desc: 'Smart learning solutions' },
         { name: 'Healthcare', link: '/industries/healthcare', desc: 'Patient care automation' },
-        { name: 'E-commerce', link: '/industries/ecommerce', desc: 'Shopping assistance' },
+        // { name: 'E-commerce', link: '/industries/ecommerce', desc: 'Shopping assistance' },
       ]
     },
     { name: 'Contact Us', link: '/contact-us' },
@@ -139,7 +139,7 @@ export default function VoiceBotNavbar() {
               className="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity"
             >
               <img 
-                src="assets/img/superBot-logo.png" 
+                src="/assets/img/superBot-logo.png" 
                 alt="VoiceBot Logo"
                 className="h-12 w-auto hover:scale-105 transition-transform duration-300"
               />

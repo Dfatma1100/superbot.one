@@ -334,7 +334,7 @@ const TestimonialsSection = () => {
         </div>
 
         {/* Trust Indicators - Animated */}
-        <div className={`mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+        {/* <div className={`mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
           {[
             { value: '500+', label: 'Happy Clients' },
             { value: '98%', label: 'Satisfaction Rate' },
@@ -352,7 +352,7 @@ const TestimonialsSection = () => {
               <p className="text-gray-600 text-sm transition-colors duration-300 group-hover:text-gray-900">{stat.label}</p>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );

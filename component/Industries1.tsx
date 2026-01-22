@@ -8,36 +8,37 @@ const IndustriesShowcase = () => {
 
   const industries = [
     {
+      title: "BFSI",
+      image: "https://uploads.superbot.one/site-static/files/shares/bfsi1.png",
+      description: "Recover Debt with Empathy, Not Aggression. Adheres strictly to RBI guidelines. Calls only during permitted hours. Polite, persistent, and audit-ready. Superbot negotiates payment plans based on the user's eligibility, fetched via API in real-time.",
+      highlights: [
+        "Debt Collection & KYC with strict RBI compliance",
+        "Real-time API integration for eligibility-based payment negotiations"
+      ],
+      icon: "💰",
+      link: "/in/bfsi-industry"
+    },
+    {
       title: "EDUCATION",
       image: "https://uploads.superbot.one/site-static/files/shares/education_v1.png",
-      description: "Be it verifying applicants' data or nurturing leads via drip marketing. Do all of it in parallel with the help of one single agent and Boost your Admissions.",
-      highlights: ["Nurturing leads via drip marketing", "Boost your Admissions"],
+      description: "Never Miss a Student Inquiry. Admission season brings a tsunami of calls. Superbot scales instantly to handle 10,000+ simultaneous inquiries, answering FAQs about fees, hostels, and syllabus.",
+      highlights: [
+        "Admissions Counseling at scale—10,000+ simultaneous calls",
+        "Instant answers to FAQs on fees, hostels, syllabus, and more"
+      ],
       icon: "📚",
       link: "/in/education-industry"
     },
     {
       title: "HEALTHCARE",
       image: "https://uploads.superbot.one/site-static/files/shares/health1.png",
-      description: "Be it appointment booking, appointment reminders, promoting services like healthcare packages or collecting feedback. With Superbot do all of it in parallel by placing 1M+ calls a day.",
-      highlights: ["Appointment booking & reminders", "1M+ calls a day"],
+      description: "The 24/7 Front Desk. Appointment booking, lab report delivery, and medication reminders in the patient's native language. Superbot ensures every patient call is answered, every appointment is booked, and care never sleeps.",
+      highlights: [
+        "Patient Engagement: Appointments, lab reports & medication reminders",
+        "Multi-lingual support—conversations in the patient's native language"
+      ],
       icon: "⚕️",
       link: "/in/healthcare-industry"
-    },
-    {
-      title: "E-COMMERCE/D2C",
-      image: "https://uploads.superbot.one/site-static/files/shares/eccomerce1.png",
-      description: "Reduce Cart Abandonment, Increase Customer Retention as well as enhance your Customer Experience. Do all of it by hiring just one single voice agent which can cater to all your inbound and outbound calling needs.",
-      highlights: ["Reduce Cart Abandonment", "Increase Customer Retention"],
-      icon: "🛒",
-      link: "/in/ecommerce-industry"
-    },
-    {
-      title: "BFSI",
-      image: "https://uploads.superbot.one/site-static/files/shares/bfsi1.png",
-      description: "Opt for 24×7 connectivity and zero wait time for your customers with Superbot. Address their queries, conduct fraud detection, pay payment reminder calls as well as promote your offers in parallel with the help of our Intelligent Communication Agent.",
-      highlights: ["24×7 connectivity", "Zero wait time"],
-      icon: "💰",
-      link: "/in/bfsi-industry"
     }
   ];
 
@@ -134,25 +135,15 @@ const IndustriesShowcase = () => {
                 ))}
               </div>
 
-              {/* <button 
-                className="mt-8 px-12 py-4 text-white font-bold text-lg transition-all inline-flex items-center gap-3 group"
-                style={{ backgroundColor: BRAND_COLOR }}
-                onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
-                onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-              >
-                Explore More
-                <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-              </button> */}
-
-               <div className="pt-6">
-                              <button
-                                className="group px-8 py-4 rounded-full text-white font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 inline-flex items-center gap-3"
-                                style={{ backgroundColor: BRAND_COLOR }}
-                              >
-                                Explore More
-                                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
-                              </button>
-                            </div>
+              <div className="pt-6">
+                <button
+                  className="group px-8 py-4 rounded-full text-white font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 inline-flex items-center gap-3"
+                  style={{ backgroundColor: BRAND_COLOR }}
+                >
+                  Explore More
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -173,20 +164,6 @@ const IndustriesShowcase = () => {
               >
                 {currentSlide + 1} / {industries.length}
               </div>
-
-              {/* Pause Indicator */}
-              {/* {isHovered && (
-                <div className="absolute inset-0 bg-black/10 rounded-3xl flex items-center justify-center backdrop-blur-[2px] transition-all duration-300">
-                  <div className="bg-white/90 px-6 py-3 rounded-full shadow-lg">
-                    <span className="text-black font-bold text-sm flex items-center gap-2">
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M6 4h2v12H6V4zm6 0h2v12h-2V4z"/>
-                      </svg>
-                      Paused
-                    </span>
-                  </div>
-                </div>
-              )} */}
             </div>
           </div>
         </div>

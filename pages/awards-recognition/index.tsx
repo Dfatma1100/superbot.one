@@ -13,70 +13,70 @@ export default function AwardsPage() {
     {
       title: "Indian Achievers Forum",
       description: "Awarded as the most promising company in recognition of Outstanding Professional Achievement and contribution in Nation Building",
-      image: "assets/awards/Outstanding-Professional.jpg",
+      image: "/assets/awards/Outstanding-Professional.jpg",
       color: "yellow",
       height: 584
     },
     {
       title: "New Normal Education 2022",
       description: "Awarded for Outstanding Innovation in AI-ML 2022 during the New Normal Education, Leadership, Summit and Awards organized by Autodidact Media",
-      image: "assets/awards/AI-ML-2022.jpg",
+      image: "/assets/awards/AI-ML-2022.jpg",
       color: "violet",
      height: 584
     },
     {
       title: "Startup India Initiative",
       description: "Recognized as a part of Startup India Initiative by Department of Industrial Policy and Promotion, Government of India",
-      image: "assets/awards/India-Initiative.png",
+      image: "/assets/awards/India-Initiative.png",
       color: "indigo",
      height: 584
     },
     {
       title: "ISO 9001:2015",
       description: "Certified as per ISO 9001:2015",
-      image: "assets/awards/iso-certificate900.jpg",
+      image: "/assets/awards/iso-certificate900.jpg",
       color: "yellow",
       height: 584
     },
     {
       title: "New Normal Education 2021",
       description: "Awarded for Outstanding Innovation in AI-ML 2021 during the New Normal Education, Leadership, Summit and Awards organized by Autodidact Media",
-      image: "assets/awards/AI-ML-20221.png",
+      image: "/assets/awards/AI-ML-20221.png",
       color: "violet",
       height: 584
     },
     {
       title: "40:40 Observer Leadership",
       description: "Exemplary Leadership in Indian Census Ecosystem Award during 40under40 by Observer Research Foundation",
-      image: "assets/awards/40-under-40.jpg",
+      image: "/assets/awards/40-under-40.jpg",
       color: "indigo",
       height: 400
     },
     {
       title: "CEO Magazine Best Consultants",
       description: "Honored Under 30 Best Consultants to watch in 2019 by the CEO Magazine",
-      image: "assets/awards/ceo-magzine.jpg",
+      image: "/assets/awards/ceo-magzine.jpg",
       color: "yellow",
       height: 400
     },
     {
       title: "PoSH Training Certificate",
       description: "Award for Training in PoSH (for prevention of Sexual Harassment)",
-      image: "assets/awards/awards-1024x806.jpg",
+      image: "/assets/awards/awards-1024x806.jpg",
       color: "violet",
        height: 400
     },
     {
       title: "Companies in Focus 2019",
       description: "Appreciated under Companies in Focus 2019 by Business Connect",
-      image: "assets/awards/certificate-v4.jpg",
+      image: "/assets/awards/certificate-v4.jpg",
       color: "indigo",
        height: 400
     },
     {
       title: "ChatBot Development Strategy",
       description: "Awarded as 10 Most Promising ChatBot Development Solution Providers by Silicon India",
-      image: "assets/awards/chatbot-1024x736.jpg",
+      image: "/assets/awards/chatbot-1024x736.jpg",
       color: "yellow",
       height: 400
     }
@@ -100,7 +100,7 @@ export default function AwardsPage() {
               {/* Banner Image as Background */}
               <div className="absolute inset-0 z-0">
                 <img
-                  src="assets/background-img.jpg"
+                  src="/assets/background-img.jpg"
                   alt="Voice AI That Speaks India."
                   className="w-full h-full object-cover opacity-50"
                 />

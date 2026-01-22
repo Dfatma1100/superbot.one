@@ -11,6 +11,11 @@ import Different from "@/component/Different";
 import Testimonials from "@/component/Testimonials";
 import Integration from "@/component/Integration";
 import RequestDemo from "@/component/RequestDemo";
+import VoiceAISection from "@/component/VoiceAISection";
+import HomeProduct from "@/component/HomeProduct";
+import Banner5 from "@/component/Banner5";
+import Industries from "@/component/Industries";
+import LandingHome from "@/component/LandingHome";
 
 export default function Home() {
   return (
@@ -62,17 +67,25 @@ export default function Home() {
 
       {/* HOME PAGE CONTENT */}
       <main>
+        {/* <Banner5 /> */}
+        <LandingHome />
+        
         <Banner2 />
-        {/* <Banner />
-        <Banner1 /> */}
+        {/* <Banner /> */}
+        {/* <Banner /> */}
+        {/* <Banner1 /> */}
         {/* <Clientle /> */}
-        <Platform />
-        <Automation />
+        {/* <Platform /> */}
+        {/* <Automation /> */}
         <Values />
+        <HomeProduct />
+        {/* <HomeProduct */}
+         <VoiceAISection />
+         {/* <Industries/> */}
         <Industries1 />
-        <Different />
+        {/* <Different /> */}
         <Testimonials />
-        <Integration />
+        {/* <Integration /> */}
         {/* <RequestDemo /> */}
       </main>
     </>
