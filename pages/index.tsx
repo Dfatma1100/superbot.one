@@ -70,19 +70,19 @@ export default function Home() {
         {/* <Banner5 /> */}
         <LandingHome />
         
-        <Banner2 />
+        {/* <Banner2 /> */}
         {/* <Banner /> */}
         {/* <Banner /> */}
         {/* <Banner1 /> */}
         {/* <Clientle /> */}
         {/* <Platform /> */}
         {/* <Automation /> */}
-        <Values />
-        <HomeProduct />
+        {/* <Values /> */}
+        {/* <HomeProduct /> */}
         {/* <HomeProduct */}
-         <VoiceAISection />
+         {/* <VoiceAISection /> */}
          {/* <Industries/> */}
-        <Industries1 />
+        {/* <Industries1 /> */}
         {/* <Different /> */}
         <Testimonials />
         {/* <Integration /> */}

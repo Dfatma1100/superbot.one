@@ -24,3 +24,146 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+.sovereign-stack-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* .sovereign-stack-section::before {
+  content: "";
+  background: url('./assets/img/footer-bg-3.webp');
+  background-position: top right;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  filter: brightness(0.5);
+  z-index: 0;
+  transform: rotateY(180deg) rotateX(180deg);
+} */
+
+/* .sovereign-stack-section::after {
+  content: "";
+  background: url('./assets/img/footer-bg-3.webp');
+ 
+  background-position: top right;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  filter: brightness(0.5);
+  z-index: 0;
+  pointer-events: none;
+} */
+
+.sovereign-stack-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient 3s linear infinite;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.sovereign-card {
+  position: relative;
+}
+
+.count-badge {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  height: 50px;
+  width: 60px;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 2px #fdcb16;
+  font-size: 52px;
+  line-height: 50px;
+  font-weight: 800;
+  transition: all 500ms ease;
+  z-index: 2;
+}
+
+.sovereign-card:hover .count-badge {
+  color: #fdcb16;
+  -webkit-text-stroke: 0px;
+  transform: scale(1.1);
+}
+
+/* .love-icons-top {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0f9ff, #fff);
+  width: 90px;
+  height: 90px;
+  transition: all 500ms ease;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #4591ce;
+  box-shadow: 0 4px 15px rgba(69, 145, 206, 0.2);
+  z-index: 2;
+} */
+
+/* .sovereign-card:hover .love-icons-top {
+  transform: translateX(-50%) scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(69, 145, 206, 0.3);
+  border-color: #fdcb16;
+} */
+
+.sovereign-card:hover {
+  box-shadow: 0 20px 60px rgba(69, 145, 206, 0.2);
+}

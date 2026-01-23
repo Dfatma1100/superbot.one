@@ -10,7 +10,7 @@ const ControlRoomSection = () => {
          setIsVisible(true);
        }, []);
   return (
-    <div className="min-h-screen bg-white py-10 px-4">
+    <div className="bg-white py-10 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <header className={`text-center mb-16 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>

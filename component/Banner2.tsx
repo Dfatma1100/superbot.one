@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Play, Volume2, Sparkles, ChevronRight, Star } from 'lucide-react';
 
 const HeroSection = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  // Replace this with your actual video URL
-  const videoUrl = "YOUR_VIDEO_URL_HERE.mp4";
+  // YouTube video ID
+  const youtubeVideoId = "h2w20mTnIGc";
 
   useEffect(() => {
-    // Trigger animation on mount
     setTimeout(() => setIsVisible(true), 100);
   }, []);
 
@@ -20,17 +18,18 @@ const HeroSection = () => {
         
         {/* Background Effects */}
         <div className="absolute inset-0">
-          <div 
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: 'url(https://interface.ai/wp-content/uploads/2025/05/HERO-BG.webp)',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center'
-            }}
-          />
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4591ce] opacity-10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#fdcb16] opacity-10 rounded-full blur-3xl" />
-        </div>
+  <div 
+    className="absolute inset-0 opacity-10"
+    style={{
+      backgroundImage: "url('/assets/img/HERO-BG.webp')",
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat'
+    }}
+  />
+  <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4591ce] opacity-10 rounded-full blur-3xl" />
+  <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#fdcb16] opacity-10 rounded-full blur-3xl" />
+</div>
 
         {/* Grid Pattern Overlay */}
         <div 
@@ -64,7 +63,7 @@ const HeroSection = () => {
               <div className="text-center mb-16">
                 {/* Animated Main Heading */}
                 <h1 
-                  className={`text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight transition-all duration-1000 ${
+                  className={`text-5xl sm:text-6xl lg:text-6xl font-black text-white mb-6 leading-tight transition-all duration-1000 ${
                     isVisible 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-10'
@@ -101,46 +100,27 @@ const HeroSection = () => {
                   <span className="font-bold text-[#fdcb16]">1.4 billion voices</span>.
                 </p>
 
-                {/* Video Player Section */}
+                {/* YouTube Video Player Section */}
                 <div 
-                  className={`max-w-4xl mx-auto mb-12 transition-all duration-1000 delay-700 ${
+                  className={`max-w-5xl mx-auto mb-12 transition-all duration-1000 delay-700 ${
                     isVisible 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-10'
                   }`}
                 >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 backdrop-blur-xl bg-white/5">
+                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/20 backdrop-blur-xl">
                     
-                    {/* Video Player */}
-                    <div className="relative aspect-video">
-                      <video
-                        className="w-full h-full object-cover"
-                        controls
-                        poster="https://6939121.fs1.hubspotusercontent-na1.net/hub/6939121/hubfs/custom-video-thumbnails/skit_2-1-thumb.jpeg"
-                        preload="metadata"
-                      >
-                        <source src={videoUrl} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-
-                      {/* Custom Play Button Overlay (optional) */}
-                      {!isPlaying && (
-                        <div 
-                          className="absolute inset-0 flex items-center justify-center bg-black/20 cursor-pointer group"
-                          onClick={() => setIsPlaying(true)}
-                        >
-                          <div className="relative">
-                            <div className="absolute inset-0 bg-[#fdcb16] rounded-full blur-xl opacity-50 group-hover:opacity-70 transition-opacity" />
-                            <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[#fdcb16] to-[#fdb916] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
-                              <Play className="w-10 h-10 text-gray-900 ml-1" fill="#0a1628" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
+                    {/* YouTube Embed - Proper 16:9 Aspect Ratio */}
+                    <div className="relative w-full h-0" style={{ paddingBottom: '56.25%' }}>
+                      <iframe
+                        className="absolute inset-0 w-full h-full"
+                        src={`https://www.youtube.com/embed/${youtubeVideoId}?rel=0&modestbranding=1`}
+                        title="Superbot AI Demo"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                      />
                     </div>
-
-                    {/* Video Caption */}
-                   
                   </div>
                 </div>
 
@@ -164,48 +144,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom CTA Section */}
-      <div className="bg-white py-8">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto relative -mt-20">
-            <div 
-              className="backdrop-blur-xl rounded-3xl p-6 lg:p-8 border border-gray-200 shadow-2xl hover:shadow-3xl transition-all duration-300 bg-white bg-cover bg-center"
-              style={{
-                backgroundImage: "url('https://uploads.superbot.one/site-static/files/shares/testimonial-bg-1-light-v1.png')"
-              }}
-            >
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-                <div className="flex items-center gap-4 flex-1">
-                  <div className="relative flex-shrink-0">
-                    <img
-                      src="https://d3lci9op0pb52q.cloudfront.net/site-static/files/shares/request-demo.webp"
-                      alt="Superbot AI"
-                      className="w-24 h-24 object-contain"
-                    />
-                    <div className="absolute -top-2 -right-2 px-3 py-1.5 rounded-full text-xs font-bold shadow-lg bg-[#fdcb16] text-black animate-bounce">
-                      Hi there!
-                    </div>
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="text-sm font-semibold mb-1 text-gray-600">
-                      Not All AI is Equal
-                    </div>
-                    <h3 className="text-xl lg:text-2xl font-black text-[#4591ce]">
-                      Drive your Business & Boost Customer Experience with next-gen AI!
-                    </h3>
-                  </div>
-                </div>
-
-                <button className="px-8 py-4 rounded-full font-bold text-gray-900 bg-[#fdcb16] shadow-lg hover:shadow-xl hover:scale-105 transition-all whitespace-nowrap">
-                  Explore Products
-                </button>
-              </div>
             </div>
           </div>
         </div>

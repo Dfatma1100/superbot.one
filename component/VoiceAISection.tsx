@@ -334,7 +334,7 @@ export default function VoiceAISection() {
         </div>
 
         {/* Book Demo Button */}
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <a
             href="/schedule-demo"
             className="inline-flex items-center gap-3 px-8 py-4 bg-[#4591CE] text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
@@ -344,7 +344,7 @@ export default function VoiceAISection() {
               <path fillRule="evenodd" clipRule="evenodd" d="M16.5805 11.518L12.2904 7.23106C11.8904 6.83136 11.8904 6.20182 12.2894 5.81211C12.6794 5.41241 13.3094 5.41241 13.7094 5.81111L19.7094 11.8067C19.9603 12.051 20.0498 12.4029 19.9778 12.7266C19.9264 12.9652 19.789 13.1729 19.6 13.3154L13.6995 19.2114C13.5095 19.3913 13.2495 19.5012 12.9895 19.5012L12.9995 19.5122C12.7295 19.5122 12.4695 19.4023 12.2895 19.2224C11.8895 18.8327 11.8895 18.1932 12.2795 17.8035V17.7935L16.5596 13.5165H5C4.44 13.5165 4 13.0669 4 12.5173C4 11.9577 4.44 11.518 5 11.518H16.5805Z" fill="white"/>
             </svg>
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

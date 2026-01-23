@@ -123,7 +123,7 @@ export default function VoiceBotNavbar() {
 
 
   return (
-    <div className="bg-gray-50 pb-20">
+    <div className="bg-gray-50 pb-16">
       {/* STICKY NAVIGATION */}
       <nav 
         className={`bg-white border-b border-gray-200 fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 ${
@@ -131,7 +131,7 @@ export default function VoiceBotNavbar() {
         }`}
       >
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16">
             
             {/* Logo */}
             <a 
@@ -234,7 +234,7 @@ export default function VoiceBotNavbar() {
             <div className="hidden lg:block">
               <button 
                 onClick={handleOpenVoiceModal}
-                className="group relative px-6 py-3 rounded-full font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl overflow-hidden cursor-pointer"
+                className="group relative px-4 py-2 rounded-full font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl overflow-hidden cursor-pointer"
                 style={{
                   background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)'
                 }}

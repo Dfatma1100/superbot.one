@@ -74,7 +74,12 @@ const TestimonialsSection = () => {
   };
 
   return (
-    <section className="relative py-10 px-3 bg-white">
+    <section
+  className="relative py-10 px-3 bg-cover bg-center bg-no-repeat"
+  style={{
+    backgroundImage: "url('https://uploads.superbot.one/site-static/files/shares/banner-bg.jpg')"
+  }}
+>
       {/* Enhanced CSS Animations */}
       <style>{`
         @keyframes fadeInUp {
@@ -158,8 +163,8 @@ const TestimonialsSection = () => {
 
       <div className="max-w-7xl mx-auto">
         {/* Header - With Animation */}
-        <header className={`text-center mb-16 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <header className={`text-center pt-4 mb-16 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 mt-4">
             Fostering{' '}
             <span style={{ color: BRAND_COLOR }}>Success</span>{' '}
             <span style={{ color: GOLD_COLOR }}>Together</span>
