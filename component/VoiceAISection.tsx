@@ -6,13 +6,14 @@ export default function VoiceAISection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const audioRef = useRef(null);
- const BRAND_COLOR = '#4a7fc4';
-   const GOLD_COLOR = '#d4af37';
-     const [isVisible, setIsVisible] = useState(false);
-     useEffect(() => {
-         setIsVisible(true);
-       }, []);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const BRAND_COLOR = '#4591ce';
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   const audioCategories = [
     {
       id: 'buyer',
@@ -92,9 +93,9 @@ export default function VoiceAISection() {
     };
   }, [selectedAudio]);
 
-  const handleCategoryClick = (categoryId) => {
+  const handleCategoryClick = (categoryId: string) => {
     if (selectedAudio === categoryId && isPlaying) {
-      audioRef.current.pause();
+      audioRef.current?.pause();
       setIsPlaying(false);
     } else {
       setSelectedAudio(categoryId);
@@ -121,16 +122,17 @@ export default function VoiceAISection() {
     setIsPlaying(!isPlaying);
   };
 
-  const formatTime = (time) => {
+  const formatTime = (time: number) => {
     if (isNaN(time)) return '0:00';
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
-  const handleSeek = (e) => {
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const audio = audioRef.current;
-    const seekTime = (e.target.value / 100) * duration;
+    if (!audio) return;
+    const seekTime = (Number(e.target.value) / 100) * duration;
     audio.currentTime = seekTime;
     setCurrentTime(seekTime);
   };
@@ -138,8 +140,8 @@ export default function VoiceAISection() {
   const progress = duration ? (currentTime / duration) * 100 : 0;
   const selectedCategory = audioCategories.find(cat => cat.id === selectedAudio);
 
-  const getPositionStyle = (position) => {
-    const styles = {
+  const getPositionStyle = (position: string) => {
+    const styles: Record<string, React.CSSProperties> = {
       'left-1': { top: '22%', left: '12%' },
       'left-2': { top: '38%', left: '8%' },
       'left-3': { top: '54%', left: '15%' },
@@ -153,9 +155,47 @@ export default function VoiceAISection() {
   };
 
   return (
-    <section className="pb-10 pt-40  bg-white relative overflow-hidden">
+    <section className="pb-10 pt-30 bg-white relative overflow-hidden">
+      {/* CSS Animations */}
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .animate-fadeInUp {
+          animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Custom Progress Bar */
+        input[type="range"]::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: white;
+          cursor: pointer;
+          box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: white;
+          cursor: pointer;
+          box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+        }
+      `}</style>
       {/* Background Image */}
-      <div className="absolute inset-0 opacity-20">
+      <div className="absolute inset-0">
         <img 
           src="https://uploads.superbot.one/site-static/files/shares/testimonial-bg-1-light-v1.png"
           alt=""
@@ -164,16 +204,14 @@ export default function VoiceAISection() {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-          <header className={`text-center mb-4 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>
+        <header className={`text-center mb-4 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-             Largest Scale{' '}
-            <span style={{ color: BRAND_COLOR }}>Voice AI </span>{' '}
-            <span style={{ color: GOLD_COLOR }}>That Speaks India</span>
+            Largest Scale{' '}
+            <span style={{ color: BRAND_COLOR }}>Voice AI</span>{' '}
+            <span style={{ color: BRAND_COLOR }}>That Speaks India</span>
           </h1>
           <div className="w-20 h-1 mx-auto rounded-full mb-6 shimmer-line" style={{ backgroundColor: BRAND_COLOR }}></div>
-        
         </header>
-        
 
         {/* Main Interactive Area */}
         <div className="relative mx-auto" style={{ minHeight: '600px', maxWidth: '1200px' }}>
@@ -186,8 +224,8 @@ export default function VoiceAISection() {
                 onClick={() => handleCategoryClick(category.id)}
                 className={`absolute px-6 py-3 rounded-full border-2 font-medium text-sm transition-all duration-300 whitespace-nowrap ${
                   selectedAudio === category.id
-                    ? 'bg-[#4591CE] border-[#4591CE] text-white shadow-lg shadow-[#4591CE]/30 scale-105'
-                    : 'bg-white border-slate-200 text-slate-700 hover:bg-[#4591CE]/10 hover:border-[#4591CE] hover:scale-105'
+                    ? 'bg-[#4591ce] border-[#4591ce] text-white shadow-lg shadow-[#4591ce]/30 scale-105'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-[#4591ce]/10 hover:border-[#4591ce] hover:scale-105'
                 }`}
                 style={getPositionStyle(category.position)}
               >
@@ -207,12 +245,12 @@ export default function VoiceAISection() {
                 onClick={() => handleCategoryClick(category.id)}
                 className={`px-6 py-4 rounded-xl border-2 font-medium text-sm transition-all duration-300 ${
                   selectedAudio === category.id
-                    ? 'bg-[#4591CE] border-[#4591CE] text-white shadow-lg shadow-[#4591CE]/30'
-                    : 'bg-white border-slate-200 text-slate-700 hover:bg-[#4591CE]/10 hover:border-[#4591CE]'
+                    ? 'bg-[#4591ce] border-[#4591ce] text-white shadow-lg shadow-[#4591ce]/30'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-[#4591ce]/10 hover:border-[#4591ce]'
                 }`}
               >
                 <span className={`inline-block w-2 h-2 rounded-full mr-2 ${
-                  selectedAudio === category.id && isPlaying ? 'bg-green-400 animate-pulse' : 'bg-purple-400'
+                  selectedAudio === category.id && isPlaying ? 'bg-green-400 animate-pulse' : 'bg-blue-400'
                 }`}></span>
                 {category.title}
               </button>
@@ -225,14 +263,14 @@ export default function VoiceAISection() {
             
             {/* Glow Effect */}
             <div className="relative mb-4">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#4591ce] to-[#fdcb16] rounded-full blur-3xl opacity-60 animate-pulse"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#4591ce] to-[#4591ce] rounded-full blur-3xl opacity-60 animate-pulse"></div>
               
               {/* White Card with Call Icon */}
               <div className="relative bg-gradient-to-br from-orange-100 via-pink-50 to-yellow-50 rounded-3xl p-8 shadow-2xl border-4 border-orange-200/50">
                 {/* Call Icon */}
                 <div className="flex flex-col items-center mb-4">
                   <div className="mb-3 text-4xl">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#4591CE' }}>
+                    <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#4591ce' }}>
                       <svg width="24" height="24" fill="none" stroke="white" strokeWidth="2">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                       </svg>
@@ -262,7 +300,7 @@ export default function VoiceAISection() {
                 {/* Play/Pause Button */}
                 <button
                   onClick={togglePlayPause}
-                  className="w-16 h-16 bg-gradient-to-r from-[#4591ce] to-[#fdcb16] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 mx-auto"
+                  className="w-16 h-16 bg-gradient-to-r from-[#4591ce] to-[#4591ce] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 mx-auto"
                 >
                   {isPlaying ? (
                     <Pause className="w-7 h-7" fill="white" />
@@ -275,14 +313,14 @@ export default function VoiceAISection() {
           </div>
 
           {/* Mobile Audio Player */}
-          <div className="lg:hidden bg-gradient-to-br from-orange-200 to-pink-200 rounded-3xl p-6 shadow-xl">
+          <div className="lg:hidden bg-gradient-to-br from-[#4591ce] to-[#5aa5db] rounded-3xl p-6 shadow-xl">
             <audio ref={audioRef} src={selectedCategory?.audio} preload="metadata" />
             
             <div className="flex gap-1.5 items-center justify-center h-20 mb-4">
               {[...Array(15)].map((_, i) => (
                 <div
                   key={i}
-                  className={`w-1.5 bg-black rounded-full transition-all duration-300 ${
+                  className={`w-1.5 bg-white rounded-full transition-all duration-300 ${
                     isPlaying ? 'animate-pulse' : ''
                   }`}
                   style={{
@@ -298,9 +336,9 @@ export default function VoiceAISection() {
               className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-xl mx-auto mb-4"
             >
               {isPlaying ? (
-                <Pause className="w-8 h-8 text-purple-600" fill="currentColor" />
+                <Pause className="w-8 h-8 text-[#4591ce]" fill="currentColor" />
               ) : (
-                <Play className="w-8 h-8 text-purple-600 ml-1" fill="currentColor" />
+                <Play className="w-8 h-8 text-[#4591ce] ml-1" fill="currentColor" />
               )}
             </button>
 
@@ -314,10 +352,10 @@ export default function VoiceAISection() {
                 onChange={handleSeek}
                 className="w-full h-2 bg-white/30 rounded-lg appearance-none cursor-pointer"
                 style={{
-                  background: `linear-gradient(to right, #4591ce ${progress}%, rgba(255,255,255,0.3) ${progress}%)`,
+                  background: `linear-gradient(to right, white ${progress}%, rgba(255,255,255,0.3) ${progress}%)`,
                 }}
               />
-              <div className="flex justify-between text-xs text-black/70">
+              <div className="flex justify-between text-xs text-white">
                 <span>{formatTime(currentTime)}</span>
                 <span>{formatTime(duration)}</span>
               </div>
@@ -332,19 +370,6 @@ export default function VoiceAISection() {
             )}
           </div>
         </div>
-
-        {/* Book Demo Button */}
-        {/* <div className="flex justify-center">
-          <a
-            href="/schedule-demo"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-[#4591CE] text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
-          >
-            <span>Book a Demo</span>
-            <svg width="20" height="20" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" clipRule="evenodd" d="M16.5805 11.518L12.2904 7.23106C11.8904 6.83136 11.8904 6.20182 12.2894 5.81211C12.6794 5.41241 13.3094 5.41241 13.7094 5.81111L19.7094 11.8067C19.9603 12.051 20.0498 12.4029 19.9778 12.7266C19.9264 12.9652 19.789 13.1729 19.6 13.3154L13.6995 19.2114C13.5095 19.3913 13.2495 19.5012 12.9895 19.5012L12.9995 19.5122C12.7295 19.5122 12.4695 19.4023 12.2895 19.2224C11.8895 18.8327 11.8895 18.1932 12.2795 17.8035V17.7935L16.5596 13.5165H5C4.44 13.5165 4 13.0669 4 12.5173C4 11.9577 4.44 11.518 5 11.518H16.5805Z" fill="white"/>
-            </svg>
-          </a>
-        </div> */}
       </div>
     </section>
   );

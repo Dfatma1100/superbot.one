@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, X, Phone, Mic } from 'lucide-react';
 
 export default function VoiceBotNavbar() {
@@ -12,6 +12,7 @@ export default function VoiceBotNavbar() {
   const [isVoiceActive, setIsVoiceActive] = useState(false);
   const [activePage, setActivePage] = useState('/');
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   // Detect current page from URL
   useEffect(() => {
@@ -27,6 +28,18 @@ export default function VoiceBotNavbar() {
     handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setActiveMenu(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const menuItems = [
@@ -54,7 +67,6 @@ export default function VoiceBotNavbar() {
         { name: 'BFSI', link: '/industries/bfsi', desc: 'Banking, Financial Services & Insurance' },
         { name: 'Education', link: '/industries/education', desc: 'Smart learning solutions' },
         { name: 'Healthcare', link: '/industries/healthcare', desc: 'Patient care automation' },
-        // { name: 'E-commerce', link: '/industries/ecommerce', desc: 'Shopping assistance' },
       ]
     },
     { name: 'Contact Us', link: '/contact-us' },
@@ -82,17 +94,16 @@ export default function VoiceBotNavbar() {
   };
 
   const handleOtpChange = (index: number, value: string) => {
-  if (value.length <= 1 && /^[0-9]*$/.test(value)) {
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
+    if (value.length <= 1 && /^[0-9]*$/.test(value)) {
+      const newOtp = [...otp];
+      newOtp[index] = value;
+      setOtp(newOtp);
 
-    if (value && index < 5) {
-      document.getElementById(`otp-${index + 1}`)?.focus();
+      if (value && index < 5) {
+        document.getElementById(`otp-${index + 1}`)?.focus();
+      }
     }
-  }
-};
-
+  };
 
   const handleVerifyOTP = () => {
     const otpValue = otp.join('');
@@ -107,20 +118,20 @@ export default function VoiceBotNavbar() {
     }
   };
 
+  // Toggle menu on click
+  const handleMenuClick = (menuName: string) => {
+    setActiveMenu(activeMenu === menuName ? null : menuName);
+  };
+
   // Check if link is active
-  const isActive = (link:any) => {
+  const isActive = (link: any) => {
     return activePage === link;
   };
 
   // Check if submenu contains active link
-  const hasActiveSubmenu = (
-  submenu?: { link: string }[]
-) => {
-  return submenu?.some(
-    (item: { link: string }) => activePage === item.link
-  ) ?? false;
-};
-
+  const hasActiveSubmenu = (submenu?: { link: string }[]) => {
+    return submenu?.some((item: { link: string }) => activePage === item.link) ?? false;
+  };
 
   return (
     <div className="bg-gray-50 pb-16">
@@ -130,23 +141,23 @@ export default function VoiceBotNavbar() {
           isScrolled ? 'shadow-lg' : 'shadow-none'
         }`}
       >
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 lg:px-6">
           <div className="flex items-center justify-between h-16">
             
             {/* Logo */}
             <a 
               href="/"
-              className="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity"
+              className="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity flex-shrink-0"
             >
               <img 
                 src="/assets/img/superBot-logo.png" 
                 alt="VoiceBot Logo"
-                className="h-12 w-auto hover:scale-105 transition-transform duration-300"
+                className="h-10 lg:h-12 w-auto hover:scale-105 transition-transform duration-300"
               />
             </a>
           
-            {/* Desktop Menu */}
-            <div className="hidden lg:flex items-center gap-1">
+            {/* Desktop Menu - Changed from lg to xl breakpoint */}
+            <div className="hidden xl:flex items-center gap-0.5" ref={menuRef}>
               {menuItems.map((item, index) => {
                 const itemIsActive = isActive(item.link) || hasActiveSubmenu(item.submenu);
                 
@@ -154,12 +165,16 @@ export default function VoiceBotNavbar() {
                   <div
                     key={index}
                     className="relative"
-                    onMouseEnter={() => setActiveMenu(item.name)}
-                    onMouseLeave={() => setActiveMenu(null)}
+                    onMouseEnter={() => item.submenu && setActiveMenu(item.name)}
+                    onMouseLeave={() => item.submenu && setActiveMenu(null)}
                   >
                     {item.submenu ? (
                       <button 
-                        className={`flex items-center gap-1 transition-all duration-200 py-2 px-4 rounded-lg font-semibold text-[15px] cursor-pointer relative ${
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleMenuClick(item.name);
+                        }}
+                        className={`flex items-center gap-1 transition-all duration-200 py-2 px-3 rounded-lg font-semibold text-sm cursor-pointer relative ${
                           itemIsActive 
                             ? 'text-[#4591ce]' 
                             : 'text-gray-700 hover:text-[#4591ce]'
@@ -178,10 +193,10 @@ export default function VoiceBotNavbar() {
                     ) : (
                       <a 
                         href={item.link}
-                        className={`flex items-center gap-1 transition-all duration-200 py-2 px-4 rounded-lg font-semibold text-[15px] cursor-pointer relative ${
+                        className={`flex items-center gap-1 transition-all duration-200 py-2 px-3 rounded-lg font-semibold text-sm cursor-pointer relative ${
                           itemIsActive 
                             ? 'text-[#4591ce]' 
-                            : 'text-gray-700 hover:text-[#4591ce]'
+                            : 'text-gray-600 hover:text-[#4591ce]'
                         }`}
                       >
                         <span>{item.name}</span>
@@ -204,6 +219,7 @@ export default function VoiceBotNavbar() {
                                   ? 'bg-blue-50'
                                   : 'hover:bg-blue-50'
                               }`}
+                              onClick={() => setActiveMenu(null)}
                             >
                               <div className={`font-bold transition-colors ${
                                 isActive(subitem.link) 
@@ -231,12 +247,12 @@ export default function VoiceBotNavbar() {
             </div>
 
             {/* CTA Button - Voice Assistant Demo Trigger */}
-            <div className="hidden lg:block">
+            <div className="hidden xl:block flex-shrink-0">
               <button 
                 onClick={handleOpenVoiceModal}
-                className="group relative px-4 py-2 rounded-full font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl overflow-hidden cursor-pointer"
+                className="group relative px-4 py-2 rounded-full font-semibold text-gray transition-all duration-300 hover:scale-105 hover:shadow-xl overflow-hidden cursor-pointer whitespace-nowrap"
                 style={{
-                  background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)'
+                  background: 'linear-gradient(135deg, #fdcb16 0%, #fdcb16 100%)'
                 }}
                 title="Launch Voice Assistant Demo"
               >
@@ -253,18 +269,18 @@ export default function VoiceBotNavbar() {
               </button>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button - Changed from lg to xl */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden text-gray-700 p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+              className="xl:hidden text-gray-600 p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
 
-          {/* Mobile Menu */}
+          {/* Mobile Menu - Changed from lg to xl */}
           {mobileOpen && (
-            <div className="lg:hidden py-4 border-t border-gray-200 animate-slideDown bg-white">
+            <div className="xl:hidden py-4 border-t border-gray-200 animate-slideDown bg-white">
               {menuItems.map((item, index) => {
                 const itemIsActive = isActive(item.link) || hasActiveSubmenu(item.submenu);
                 
@@ -277,7 +293,7 @@ export default function VoiceBotNavbar() {
                           className={`w-full flex items-center justify-between py-3 px-4 rounded-lg transition-colors cursor-pointer font-semibold ${
                             itemIsActive
                               ? 'text-[#4591ce]'
-                              : 'text-gray-700 hover:text-[#4591ce] hover:bg-gray-50'
+                              : 'text-gray-600 hover:text-[#4591ce] hover:bg-gray-50'
                           }`}
                         >
                           <span>{item.name}</span>
@@ -320,7 +336,7 @@ export default function VoiceBotNavbar() {
                         className={`block w-full py-3 px-4 rounded-lg transition-colors font-semibold cursor-pointer relative ${
                           itemIsActive
                             ? 'text-[#4591ce]'
-                            : 'text-gray-700 hover:text-[#4591ce] hover:bg-gray-50'
+                            : 'text-gray-600 hover:text-[#4591ce] hover:bg-gray-50'
                         }`}
                       >
                         {item.name}
@@ -334,12 +350,12 @@ export default function VoiceBotNavbar() {
               })}
               <button 
                 onClick={handleOpenVoiceModal}
-                className="w-full mt-4 px-6 py-4 text-white font-semibold rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full mt-4 px-6 py-4 text-white text-sm font-semibold rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 style={{
                   background: 'linear-gradient(135deg, #4591ce 0%, #fdcb16 100%)'
                 }}
               >
-                <Mic className="w-5 h-5" />
+                <Mic className="w-4 h-4" />
                 Talk to Superbot
               </button>
             </div>
@@ -381,7 +397,7 @@ export default function VoiceBotNavbar() {
               {modalStep === 'phone' ? (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-gray-600 mb-2">
                       Enter Mobile Number
                     </label>
                     <div className="relative">
@@ -418,7 +434,7 @@ export default function VoiceBotNavbar() {
                   {!isVoiceActive ? (
                     <>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-gray-600 mb-2">
                           Enter Verification Code
                         </label>
                         <p className="text-sm text-gray-500 mb-4">

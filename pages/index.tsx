@@ -85,6 +85,7 @@ export default function Home() {
         {/* <Industries1 /> */}
         {/* <Different /> */}
         <Testimonials />
+        
         {/* <Integration /> */}
         {/* <RequestDemo /> */}
       </main>

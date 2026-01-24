@@ -1,35 +1,43 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, Volume2, Sparkles } from 'lucide-react';
+import { Play, Pause, Volume2, Sparkles, CheckCircle, XCircle } from 'lucide-react';
 
-const LinguisticRealityPremium = () => {
-  const [activeTab, setActiveTab] = useState('competitor');
+const LinguisticRealityPremiumV2 = () => {
+  const [activeTab, setActiveTab] = useState('superbot');
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const audioRef = useRef(null);
-const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   const audioData = {
     competitor: {
-      title: 'Competitor',
+      title: 'Others',
       subtitle: 'Pure Hindi Translation',
       example: 'आपका ई-एम-आई जो पंद्रह हज़ार रुपये का है...',
-      audio: 'https://example.com/competitor-audio.mp3', // Replace with actual URL
+      audio: 'https://d3lci9op0pb52q.cloudfront.net/site-static/files/shares/Payment-Reminders-1.wav',
       color: '#6B7280',
       bgColor: '#F9FAFB',
-      borderColor: '#E5E7EB'
+      borderColor: '#E5E7EB',
+      issues: ['Sounds robotic', 'Unnatural pronunciation', 'Hard to understand']
     },
     superbot: {
       title: 'Superbot',
       subtitle: 'Natural Hinglish Flow',
       example: 'Aapki EMI jo 15000 rupees ki hai...',
-      audio: 'https://example.com/superbot-audio.mp3', // Replace with actual URL
+      audio: 'https://d3lci9op0pb52q.cloudfront.net/site-static/files/shares/promotional-offers-english.mp3',
       color: '#4591CE',
       bgColor: '#EEF4FF',
-      borderColor: '#4591CE'
+      borderColor: '#4591CE',
+      benefits: ['Sounds natural', 'Smooth pronunciation', 'Easy to understand']
     }
   };
 
   const currentAudio = audioData[activeTab];
+  const isSuperbot = activeTab === 'superbot';
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -65,7 +73,7 @@ const [isVisible, setIsVisible] = useState(false);
     setIsPlaying(!isPlaying);
   };
 
-  const handleTabChange = (tab) => {
+  const handleTabChange = (tab: string) => {
     if (isPlaying) {
       audioRef.current?.pause();
       setIsPlaying(false);
@@ -74,7 +82,7 @@ const [isVisible, setIsVisible] = useState(false);
     setCurrentTime(0);
   };
 
-  const formatTime = (time) => {
+  const formatTime = (time: number) => {
     if (isNaN(time)) return '0:00';
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
@@ -84,35 +92,51 @@ const [isVisible, setIsVisible] = useState(false);
   const progress = duration ? (currentTime / duration) * 100 : 0;
 
   return (
-    <section className="py-32 px-6 bg-white">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-16 px-6 bg-white">
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fadeInUp {
+          animation: fadeInUp 0.8s ease-out forwards;
+        }
+      `}</style>
+
+      <div className="container mx-auto px-6 max-w-7xl">
         
-        {/* Header */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-full mb-6">
-            <Volume2 className="w-4 h-4 text-blue-600" strokeWidth={2} />
-            <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
-              Audio Proof
+        {/* Header - Compact */}
+        <div className={`text-center mb-10 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-full mb-4">
+            <Volume2 className="w-4 h-4" style={{ color: '#4591ce' }} strokeWidth={2} />
+            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#4591ce' }}>
+              Audio Comparison
             </span>
           </div>
           
-          <h1 className="text-5xl md:text-6xl font-semibold text-gray-900 mb-6 tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight leading-tight">
             We Don't Just Translate.
             <br />
-            <span className="text-blue-600">We Conversate.</span>
+            <span style={{ color: '#4591ce' }}>We Conversate.</span>
           </h1>
           
-          <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-gray-500 max-w-2xl mx-auto">
             Listen to the difference. One sounds robotic. The other sounds human.
           </p>
         </div>
 
-        {/* Toggle Tabs */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex bg-gray-100 rounded-2xl p-1.5 border border-gray-200">
+        {/* Toggle Tabs - Compact */}
+        <div className={`flex justify-center mb-8 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.1s' }}>
+          <div className="inline-flex bg-gray-100 rounded-xl p-1 border border-gray-200 shadow-sm">
             <button
               onClick={() => handleTabChange('competitor')}
-              className={`px-8 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 ${
+              className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 ${
                 activeTab === 'competitor'
                   ? 'bg-white text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -122,93 +146,113 @@ const [isVisible, setIsVisible] = useState(false);
             </button>
             <button
               onClick={() => handleTabChange('superbot')}
-              className={`px-8 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 ${
+              className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 ${
                 activeTab === 'superbot'
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                  ? 'text-white shadow-md'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
+              style={activeTab === 'superbot' ? { backgroundColor: '#4591ce', boxShadow: '0 4px 6px -1px rgba(69, 145, 206, 0.2)' } : {}}
             >
               Superbot
             </button>
           </div>
         </div>
 
-        {/* Audio Player Card */}
-        <div 
-          className="border-2 rounded-3xl p-10 transition-all duration-500"
-          style={{ 
-            backgroundColor: currentAudio.bgColor,
-            borderColor: currentAudio.borderColor
-          }}
-        >
-          <audio ref={audioRef} src={currentAudio.audio} preload="metadata" />
+        {/* Main Content Grid - Compact */}
+        <div className={`grid lg:grid-cols-2 gap-6 mb-10 ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
           
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h3 className="text-2xl font-semibold text-gray-900 mb-1">
-                {currentAudio.title}
-              </h3>
-              <p 
-                className="text-sm font-medium"
-                style={{ color: currentAudio.color }}
-              >
-                {currentAudio.subtitle}
-              </p>
-            </div>
-            <div className="text-4xl">
-              {activeTab === 'competitor' ? '🤖' : '✨'}
-            </div>
-          </div>
-
-          {/* Example Text */}
-          <div className="mb-8">
-            <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
-              Example
-            </div>
-            <div 
-              className="text-2xl font-medium leading-relaxed p-6 rounded-2xl border-2"
-              style={{ 
-                backgroundColor: activeTab === 'competitor' ? '#F3F4F6' : 'rgba(69, 145, 206, 0.08)',
-                borderColor: activeTab === 'competitor' ? '#E5E7EB' : 'rgba(69, 145, 206, 0.2)',
-                color: '#1F2937'
-              }}
-            >
-              {currentAudio.example}
-            </div>
-          </div>
-
-          {/* Audio Visualizer */}
+          {/* Audio Player Card - Compact */}
           <div 
-            className="mb-8 rounded-2xl p-8"
+            className="border-2 rounded-2xl p-6 transition-all duration-500 shadow-lg"
             style={{ 
-              backgroundColor: activeTab === 'competitor' ? '#F3F4F6' : 'rgba(69, 145, 206, 0.08)'
+              backgroundColor: currentAudio.bgColor,
+              borderColor: currentAudio.borderColor
             }}
           >
-            <div className="flex items-end justify-center gap-1.5 h-24">
-              {[...Array(32)].map((_, i) => (
-                <div
-                  key={i}
-                  className="flex-1 rounded-full transition-all duration-300"
-                  style={{
-                    backgroundColor: currentAudio.color,
-                    height: isPlaying 
-                      ? `${Math.sin((i + currentTime * 10) * 0.3) * 40 + 50}%`
-                      : '25%',
-                    opacity: isPlaying ? 0.8 : 0.3,
-                    transition: `height 0.15s ease-in-out`
-                  }}
-                />
-              ))}
+            <audio ref={audioRef} src={currentAudio.audio} preload="metadata" />
+            
+            {/* Header */}
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 mb-1">
+                  {currentAudio.title}
+                </h3>
+                <p 
+                  className="text-xs font-medium"
+                  style={{ color: currentAudio.color }}
+                >
+                  {currentAudio.subtitle}
+                </p>
+              </div>
+              <div className="w-15 h-15">
+                {isSuperbot ? (
+                  <img 
+                    src="/assets/mascot.png" 
+                    alt="Superbot"
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <span className="text-3xl">🤖</span>
+                )}
+              </div>
             </div>
-          </div>
 
-          {/* Controls */}
-          <div className="space-y-4">
-            {/* Play Button */}
+            {/* Example Text */}
+            <div className="mb-4">
+              <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">
+                Example
+              </div>
+              <div 
+                className="text-base font-medium leading-relaxed p-4 rounded-xl border-2"
+                style={{ 
+                  backgroundColor: isSuperbot ? 'rgba(69, 145, 206, 0.08)' : '#F3F4F6',
+                  borderColor: isSuperbot ? 'rgba(69, 145, 206, 0.2)' : '#E5E7EB',
+                  color: '#1F2937'
+                }}
+              >
+                "{currentAudio.example}"
+              </div>
+            </div>
+
+            {/* Audio Visualizer - Compact */}
+            <div 
+              className="mb-4 rounded-xl p-4 border-2"
+              style={{ 
+                backgroundColor: isSuperbot ? 'rgba(69, 145, 206, 0.08)' : '#F3F4F6',
+                borderColor: isSuperbot ? 'rgba(69, 145, 206, 0.2)' : '#E5E7EB'
+              }}
+            >
+              {isSuperbot && isPlaying ? (
+                <div className="h-16 flex items-center justify-center">
+                  <img 
+                    src="https://uploads.superbot.one/site-static/files/shares/supbot.gif" 
+                    alt="Audio waveform"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="flex items-end justify-center gap-1 h-16">
+                  {[...Array(32)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex-1 rounded-full transition-all duration-300"
+                      style={{
+                        backgroundColor: currentAudio.color,
+                        height: isPlaying && !isSuperbot
+                          ? `${Math.abs(Math.sin((i + currentTime * 10) * 0.3)) * 60 + 30}%`
+                          : '25%',
+                        opacity: isPlaying && !isSuperbot ? 0.8 : 0.3
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Play Button - Compact */}
             <button
               onClick={togglePlayPause}
-              className="w-full flex items-center justify-center gap-3 px-8 py-5 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] mb-3"
               style={{ 
                 backgroundColor: currentAudio.color,
                 color: 'white'
@@ -216,21 +260,21 @@ const [isVisible, setIsVisible] = useState(false);
             >
               {isPlaying ? (
                 <>
-                  <Pause className="w-6 h-6" fill="white" />
+                  <Pause className="w-5 h-5" fill="white" />
                   Pause Audio
                 </>
               ) : (
                 <>
-                  <Play className="w-6 h-6" fill="white" />
+                  <Play className="w-5 h-5" fill="white" />
                   Play Audio
                 </>
               )}
             </button>
 
-            {/* Progress Bar */}
+            {/* Progress Bar - Compact */}
             {duration > 0 && (
-              <div className="space-y-2">
-                <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div className="space-y-1.5">
+                <div className="relative h-1.5 bg-gray-200 rounded-full overflow-hidden">
                   <div 
                     className="absolute h-full rounded-full transition-all duration-150"
                     style={{ 
@@ -246,55 +290,119 @@ const [isVisible, setIsVisible] = useState(false);
               </div>
             )}
           </div>
+
+          {/* Info Panel - Compact */}
+          <div className="space-y-4">
+            {/* Badge */}
+            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-semibold text-xs ${
+              isSuperbot
+                ? 'bg-green-100 text-green-700'
+                : 'bg-red-100 text-red-700'
+            }`}>
+              {isSuperbot ? (
+                <>
+                  <CheckCircle className="w-4 h-4" strokeWidth={2.5} />
+                  Natural
+                </>
+              ) : (
+                <>
+                  <XCircle className="w-4 h-4" strokeWidth={2.5} />
+                  Robotic
+                </>
+              )}
+            </div>
+
+            {/* Features List - Compact */}
+            <div className={`border-2 rounded-xl p-5 ${
+              isSuperbot
+                ? 'border-gray-200'
+                : 'bg-gray-50 border-gray-200'
+            }`}
+            style={isSuperbot ? { backgroundColor: 'rgba(69, 145, 206, 0.08)', borderColor: 'rgba(69, 145, 206, 0.3)' } : {}}
+            >
+              <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
+                {isSuperbot ? 'Why It Works' : 'The Problems'}
+              </div>
+              <div className="space-y-2.5">
+                {(isSuperbot ? currentAudio.benefits : currentAudio.issues).map((item:any, idx:any) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    {isSuperbot ? (
+                      <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                    ) : (
+                      <XCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                    )}
+                    <span className="text-sm text-gray-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Stats - Compact */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className={`p-4 rounded-xl border-2 ${
+                isSuperbot
+                  ? 'border-gray-200'
+                  : 'bg-gray-50 border-gray-200'
+              }`}
+              style={isSuperbot ? { backgroundColor: 'rgba(69, 145, 206, 0.08)', borderColor: 'rgba(69, 145, 206, 0.3)' } : {}}
+              >
+                <div className="text-2xl font-bold text-gray-900 mb-1">
+                  {isSuperbot ? '100%' : '60%'}
+                </div>
+                <div className="text-xs text-gray-600">Natural Flow</div>
+              </div>
+              <div className={`p-4 rounded-xl border-2 ${
+                isSuperbot
+                  ? 'border-gray-200'
+                  : 'bg-gray-50 border-gray-200'
+              }`}
+              style={isSuperbot ? { backgroundColor: 'rgba(69, 145, 206, 0.08)', borderColor: 'rgba(69, 145, 206, 0.3)' } : {}}
+              >
+                <div className="text-2xl font-bold text-gray-900 mb-1">
+                  {isSuperbot ? '95%' : '45%'}
+                </div>
+                <div className="text-xs text-gray-600">Understanding</div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Insight Section */}
+        {/* Insight Section - Compact */}
+        <div className={`relative max-w-5xl mx-auto ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
+          {/* Gradient Blur Background */}
+          <div className="absolute inset-0 rounded-2xl blur-2xl opacity-10" style={{ background: 'linear-gradient(to right, #4591ce, #60a5e0, #4591ce)' }}></div>
 
-        
-        <div className={`relative max-w-5xl mx-auto mt-10 'animate-fadeInUp' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
-  {/* Gradient Blur Background */}
-  <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-blue-500 to-cyan-500 rounded-3xl blur-2xl opacity-10"></div>
-
-  {/* Main Card */}
-  <div 
-    className="relative backdrop-blur-xl rounded-3xl p-10 lg:p-12 border-2 shadow-2xl hover:shadow-3xl transition-all duration-300 bg-white bg-cover bg-center"
-    style={{
-      borderColor: '#fff',
-      backgroundImage: "url('https://uploads.superbot.one/site-static/files/shares/testimonial-bg-1-light-v1.png')"
-    }}
-  >
-    {/* Text Content */}
-    <div className="text-center mb-12">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-400 rounded-2xl mb-6 mx-auto">
-        <Sparkles className="w-8 h-8 text-gray-900" strokeWidth={2} />
-      </div>
-      
-        <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 leading-tight">
-             The Secret?
-            <br />
-            <span style={{ color: '#4591ce' }}>We Embrace Code-Switching</span>
-          </h2>
-      {/* <h3 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-4">
-        The Secret? We Embrace Code-Switching
-      </h3> */}
-      
-      <p className="text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
-        Real people code-switch between Hindi and English naturally. Traditional AI treats this as an error.{' '}
-        <span className="font-semibold text-yellow-500">Superbot treats it as the default</span>.{' '}
-        That's why our conversations feel human, not scripted.
-      </p>
-    </div>
-
-    {/* Stats Grid */}
-   
-  </div>
-</div>
-
-        
+          {/* Main Card - Compact */}
+          <div 
+            className="relative backdrop-blur-sm rounded-2xl p-6 lg:p-8 border-2 shadow-xl hover:shadow-2xl transition-all duration-300 bg-white bg-cover bg-center"
+            style={{
+              borderColor: '#E5E7EB',
+              backgroundImage: "url('https://uploads.superbot.one/site-static/files/shares/testimonial-bg-1-light-v1.png')"
+            }}
+          >
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-xl mb-4 shadow-lg">
+                <Sparkles className="w-6 h-6 text-gray-900" strokeWidth={2.5} />
+              </div>
+              
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
+                The Secret?
+                <br />
+                <span style={{ color: '#4591ce' }}>We Embrace Code-Switching</span>
+              </h2>
+              
+              <p className="text-base text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                Real people code-switch between Hindi and English naturally. Traditional AI treats this as an error.{' '}
+                <span className="font-bold" style={{ color: '#f59e0b' }}>Superbot treats it as the default</span>.{' '}
+                That's why our conversations feel human, not scripted.
+              </p>
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
   );
 };
 
-export default LinguisticRealityPremium;
+export default LinguisticRealityPremiumV2;

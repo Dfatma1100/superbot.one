@@ -7,7 +7,10 @@ import Different1 from './Different1';
 import TrinityProductSection from './TrinityProductSection';
 import ConversationsAtScaleSection from './Contactconverstion';
 import ProductSection from './HomeProduct';
+
 import Diff from './Diff';
+import VoiceWeb from './VoiceWeb';
+import HumanAiSection from './HumanAiSection';
 
 const SuperbotLandingPage = () => {
   const [activeMetric, setActiveMetric] = useState(0);
@@ -116,8 +119,13 @@ const products = [
     {/* <TrinityProductSection /> */}
      
 <SovereignStack />
-<ConversationsAtScaleSection />
+
+<VoiceWeb />
+<HumanAiSection  />
+{/* <ConversationsAtScaleSection /> */}
+
  <VoiceAISection />
+ 
  {/* <Diff /> */}
 <Different1 />
 

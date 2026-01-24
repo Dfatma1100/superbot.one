@@ -1,6 +1,5 @@
 // components/Footer.tsx
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
   FaLinkedin, 
   FaTwitter, 
@@ -27,7 +26,6 @@ const Footer = () => {
     { name: 'BFSI', href: '/industries/bfsi' },
     { name: 'Education', href: '/industries/education' },
     { name: 'Healthcare', href: '/industries/healthcare' },
-    // { name: 'E-commerce', href: '/industries/ecommerce' },
   ];
 
   const companyLinks = [
@@ -46,226 +44,117 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { 
-      name: 'LinkedIn', 
-      href: 'https://www.linkedin.com/showcase/superbot/', 
-      icon: <FaLinkedin size={18} />,
-      color: 'hover:bg-[#0077B5]'
-    },
-    { 
-      name: 'Twitter', 
-      href: 'https://x.com/PinnacleWorks', 
-      icon: <FaTwitter size={18} />,
-      color: 'hover:bg-[#1DA1F2]'
-    },
-    { 
-      name: 'Facebook', 
-      href: 'https://www.facebook.com/pinnacleworks.infotech', 
-      icon: <FaFacebook size={18} />,
-      color: 'hover:bg-[#1877F2]'
-    },
-    { 
-      name: 'Instagram', 
-      href: 'https://www.instagram.com/superbotbypinnacleworks/', 
-      icon: <FaInstagram size={18} />,
-      color: 'hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500'
-    },
-    { 
-      name: 'YouTube', 
-      href: 'https://www.youtube.com/channel/UCjpm9kAK44N2S9EUUFLBvhQ/featured', 
-      icon: <FaYoutube size={18} />,
-      color: 'hover:bg-[#FF0000]'
-    },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/showcase/superbot/', icon: FaLinkedin, color: '#0077B5' },
+    { name: 'Twitter', href: 'https://x.com/PinnacleWorks', icon: FaTwitter, color: '#1DA1F2' },
+    { name: 'Facebook', href: 'https://www.facebook.com/pinnacleworks.infotech', icon: FaFacebook, color: '#1877F2' },
+    { name: 'Instagram', href: 'https://www.instagram.com/superbotbypinnacleworks/', icon: FaInstagram, color: '#E4405F' },
+    { name: 'YouTube', href: 'https://www.youtube.com/channel/UCjpm9kAK44N2S9EUUFLBvhQ/featured', icon: FaYoutube, color: '#FF0000' },
   ];
 
   return (
-    <footer className="bg-gray-50 text-gray-800 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#568fce] rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#fdcb16] rounded-full blur-3xl"></div>
-      </div>
-
-      {/* Main Footer Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
-          
-          {/* Company Info - Spans 2 columns */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="inline-block mb-4 group">
-              <span className="text-3xl font-bold bg-gradient-to-r from-[#568fce] to-[#fdcb16] bg-clip-text text-transparent group-hover:scale-105 transition-transform inline-block">
-                SuperBot
-              </span>
-            </Link>
+    <>
+      {/* CTA Section Above Footer */}
+      
+ 
+      {/* Footer */}
+      <footer className="bg-[#f4f8fc] text-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
             
-            <p className="text-gray-600 leading-relaxed mb-6 max-w-md text-sm">
-              AI-Powered voice agents that transform customer communication. 
-              Available 24/7, zero infrastructure cost, enterprise-grade security.
-            </p>
-
-            {/* Contact Info */}
-            <div className="space-y-3 mb-6">
-              <a
-                href="tel:+918645662777"
-                className="flex items-center text-gray-600 hover:text-[#568fce] transition-all duration-300 group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center mr-3 group-hover:bg-[#568fce] group-hover:text-white group-hover:border-[#568fce] transition-colors">
-                  <FaMobile size={16} />
-                </div>
-                <span className="text-sm">+91-8645662777 (India)</span>
-              </a>
+            <div className="lg:col-span-1">
+              <Link href="/" className="inline-block mb-6 group">
+                <span className="text-2xl font-bold text-gray-900 group-hover:text-[#4591ce] transition-colors duration-300">SuperBot</span>
+              </Link>
               
-              <a
-                href="tel:+14157024085"
-                className="flex items-center text-gray-600 hover:text-[#568fce] transition-all duration-300 group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center mr-3 group-hover:bg-[#568fce] group-hover:text-white group-hover:border-[#568fce] transition-colors">
-                  <FaMobile size={16} />
-                </div>
-                <span className="text-sm">+1-415-7024085 (USA)</span>
-              </a>
-              
-              <a
-                href="mailto:sales@superbot.one"
-                className="flex items-center text-gray-600 hover:text-[#568fce] transition-all duration-300 group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center mr-3 group-hover:bg-[#568fce] group-hover:text-white group-hover:border-[#568fce] transition-colors">
-                  <FaEnvelope size={16} />
-                </div>
-                <span className="text-sm">sales@superbot.one</span>
-              </a>
+              <div className="flex gap-3 mt-4">
+                {socialLinks.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-md bg-white hover:scale-110 hover:shadow-lg transition-all duration-300" style={{ color: social.color }} aria-label={social.name}>
+                      <Icon size={18} />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-            <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#568fce] to-[#fdcb16] bg-clip-text text-transparent">
-              Connect With Us
-            </h3>
-            <div className="flex gap-3 flex-wrap">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-[#568fce]/50 hover:text-white hover:border-transparent`}
-                  aria-label={social.name}
-                >
-                  {social.icon}
+
+            <div>
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Products</h3>
+              <ul className="space-y-2.5">
+                {productLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 inline-block hover:translate-x-1">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Industries</h3>
+              <ul className="space-y-2.5">
+                {industryLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 inline-block hover:translate-x-1">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">About Us</h3>
+              <ul className="space-y-2.5">
+                {companyLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 inline-block hover:translate-x-1">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Contact Us</h3>
+              <div className="space-y-3">
+                <a href="tel:+918645662777" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">+91-8645662777 (India)</span>
                 </a>
-              ))}
+                <a href="tel:+14157024085" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">+1-415-7024085 (USA)</span>
+                </a>
+                <a href="mailto:sales@superbot.one" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaEnvelope className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">sales@superbot.one</span>
+                </a>
+              </div>
+
+             
             </div>
           </div>
 
-          {/* Product Links */}
-          <div>
-            <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#568fce] to-[#fdcb16] bg-clip-text text-transparent">
-              Products
-            </h3>
-            <ul className="space-y-2.5">
-              {productLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-600 hover:text-gray-900 transition-all duration-300 text-sm hover:translate-x-1 inline-block"
-                  >
-                    → {link.name}
+          <div className="mt-16 pt-8 border-t border-gray-300">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex flex-wrap gap-6 text-sm text-gray-700">
+                {legalLinks.map((link) => (
+                  <Link key={link.name} href={link.href} className="hover:text-[#4591ce] transition-all duration-300 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#4591ce] after:transition-all after:duration-300 hover:after:w-full">
+                    {link.name}
                   </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* Industries Section */}
-           
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#568fce] to-[#fdcb16] bg-clip-text text-transparent">
-              About Us
-            </h3>
-            <ul className="space-y-2.5">
-              {companyLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-600 hover:text-gray-900 transition-all duration-300 text-sm hover:translate-x-1 inline-block"
-                  >
-                    → {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-           
-          </div>
-
-          {/* Social Links */}
-          
-          <div> <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#568fce] to-[#fdcb16] bg-clip-text text-transparent">
-               Industries
-            </h3>
-
-            
-            <ul className="space-y-2.5">
-              {industryLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-600 hover:text-gray-900 transition-all duration-300 text-sm hover:translate-x-1 inline-block"
-                  >
-                    → {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-200 backdrop-blur-sm relative z-10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-6">
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
-            
-            {/* Copyright & Logo */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#568fce] to-[#fdcb16] flex items-center justify-center shadow-lg">
-                <img 
-                  src="https://uploads.superbot.works/site-static/files/shares/iso-logo.png" 
-                  alt="ISO Certified" 
-                  className="w-8 h-8 filter brightness-0 invert"
-                />
+                ))}
               </div>
-              <div>
-                <p className="text-gray-700 text-sm font-medium">
-                  © {currentYear} SuperBot. All Rights Reserved.
-                </p>
-                <p className="text-gray-500 text-xs flex items-center gap-2">
-                  Powered by 
-                  <span className="text-gray-600 font-semibold">Pinnacle Works</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Trust Badges */}
-            <div className="flex items-center gap-6 flex-wrap justify-center">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 hover:border-green-500/50 transition-all duration-300 group">
-                <FaShieldAlt className="text-green-500 group-hover:scale-110 transition-transform" size={16} />
-                <span className="text-gray-700 text-sm font-medium">ISO Certified</span>
-              </div>
-              
-              <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 hover:border-blue-500/50 transition-all duration-300 group">
-                <FaCheckCircle className="text-blue-500 group-hover:scale-110 transition-transform" size={16} />
-                <span className="text-gray-700 text-sm font-medium">GDPR Compliant</span>
-              </div>
-              
-              <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 hover:border-yellow-500/50 transition-all duration-300 group">
-                <FaBolt className="text-yellow-500 group-hover:scale-110 transition-transform" size={16} />
-                <span className="text-gray-700 text-sm font-medium">99.9% Uptime</span>
-              </div>
+              <p className="text-sm text-gray-600">
+                © {currentYear} SuperBot by Pinnacle Works. All rights reserved.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 

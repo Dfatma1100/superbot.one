@@ -3,7 +3,6 @@ import { Languages, Zap, Clock, CheckCircle, Phone, Database, Settings, MessageC
 
 const SuperbotFeatures = () => {
   const [hoveredFeature, setHoveredFeature] = useState(null);
-  const [activeTab, setActiveTab] = useState(0);
 
   const features = [
     {
@@ -13,46 +12,43 @@ const SuperbotFeatures = () => {
       description: 'Superbot seamlessly blends Hindi + English with regional languages (Kannada, Tamil, Telugu, Marathi, Gujarati). It understands code-mixing naturally, just like your customers speak.',
       badge: 'MULTILINGUAL',
       icon: Languages,
-      iconBg: 'bg-blue-100',
-      iconColor: 'text-blue-600',
-      gradientFrom: 'from-blue-500',
-      gradientTo: 'to-cyan-500',
+      primaryColor: '#4591ce',
       mainVisual: (
-        <div className="relative w-full h-80 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 border-blue-200 shadow-xl hover:shadow-2xl transition-shadow duration-500">
-          <div className="absolute top-6 right-6 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
+        <div className="relative w-full h-80 bg-gradient-to-br from-blue-50 to-slate-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 shadow-xl hover:shadow-2xl transition-all duration-500" style={{ borderColor: '#4591ce' }}>
+          <div className="absolute top-6 right-6 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg" style={{ background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)' }}>
             6+ Languages
           </div>
           
           {/* Central Hub with pulse effect */}
           <div className="relative">
-            <div className="absolute inset-0 h-28 w-28 bg-blue-400 rounded-full animate-ping opacity-20"></div>
-            <div className="relative h-28 w-28 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-300">
-              <Languages size={48} className="text-white" />
+            <div className="absolute inset-0 h-32 w-32 rounded-full animate-ping opacity-10" style={{ backgroundColor: '#4591ce' }}></div>
+            <div className="relative h-32 w-32 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform duration-300" style={{ background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)' }}>
+              <Languages size={52} className="text-white" strokeWidth={2} />
             </div>
             
             {/* Language Bubbles with staggered animation */}
-            <div className="absolute -top-10 -left-24 bg-white rounded-2xl px-5 py-3 shadow-xl border-2 border-blue-300 text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float">
+            <div className="absolute -top-12 -left-28 bg-white rounded-2xl px-6 py-3 shadow-xl text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float border-2" style={{ borderColor: '#4591ce' }}>
               Hindi
             </div>
-            <div className="absolute -top-10 -right-24 bg-white rounded-2xl px-5 py-3 shadow-xl border-2 border-cyan-300 text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float-delayed">
+            <div className="absolute -top-12 -right-28 bg-white rounded-2xl px-6 py-3 shadow-xl text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float-delayed border-2" style={{ borderColor: '#fdcb16' }}>
               English
             </div>
-            <div className="absolute top-24 -left-28 bg-white rounded-2xl px-5 py-3 shadow-xl border-2 border-blue-300 text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float">
+            <div className="absolute top-28 -left-32 bg-white rounded-2xl px-6 py-3 shadow-xl text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float border-2" style={{ borderColor: '#4591ce' }}>
               தமிழ்
             </div>
-            <div className="absolute top-24 -right-28 bg-white rounded-2xl px-5 py-3 shadow-xl border-2 border-cyan-300 text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float-delayed">
+            <div className="absolute top-28 -right-32 bg-white rounded-2xl px-6 py-3 shadow-xl text-sm font-bold text-slate-800 hover:scale-110 transition-transform animate-float-delayed border-2" style={{ borderColor: '#fdcb16' }}>
               ಕನ್ನಡ
             </div>
-            <div className="absolute top-40 left-1/2 -translate-x-1/2 bg-white rounded-2xl px-5 py-3 shadow-xl border-2 border-blue-300 text-sm font-bold text-slate-800 hover:scale-110 transition-transform">
+            <div className="absolute top-44 left-1/2 -translate-x-1/2 bg-white rounded-2xl px-6 py-3 shadow-xl text-sm font-bold text-slate-800 hover:scale-110 transition-transform border-2" style={{ borderColor: '#4591ce' }}>
               తెలుగు
             </div>
           </div>
 
           {/* Decorative Elements */}
           <div className="absolute bottom-6 left-6 flex gap-2">
-            <div className="h-3 w-16 bg-blue-400 rounded-full shadow-md"></div>
-            <div className="h-3 w-10 bg-cyan-400 rounded-full shadow-md"></div>
-            <div className="h-3 w-8 bg-blue-500 rounded-full shadow-md"></div>
+            <div className="h-3 w-20 rounded-full shadow-md" style={{ backgroundColor: '#4591ce' }}></div>
+            <div className="h-3 w-12 rounded-full shadow-md" style={{ backgroundColor: '#fdcb16' }}></div>
+            <div className="h-3 w-10 rounded-full shadow-md" style={{ backgroundColor: '#4591ce' }}></div>
           </div>
         </div>
       ),
@@ -70,61 +66,58 @@ const SuperbotFeatures = () => {
       description: 'Superbot doesn\'t just talk; it works. It performs real-time validations, pushes data to your CRM instantly, and fetches account details—all while maintaining a natural conversation flow.',
       badge: 'THE USP',
       icon: Zap,
-      iconBg: 'bg-amber-100',
-      iconColor: 'text-amber-600',
-      gradientFrom: 'from-amber-500',
-      gradientTo: 'to-yellow-500',
+      primaryColor: '#fdcb16',
       mainVisual: (
-        <div className="relative w-full h-80 bg-gradient-to-br from-amber-50 to-yellow-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 border-amber-200 shadow-xl hover:shadow-2xl transition-shadow duration-500">
+        <div className="relative w-full h-80 bg-gradient-to-br from-yellow-50 to-slate-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 shadow-xl hover:shadow-2xl transition-all duration-500" style={{ borderColor: '#fdcb16' }}>
           {/* Integration Flow */}
           <div className="relative w-full flex items-center justify-center">
             {/* Left: Database */}
             <div className="absolute left-8 top-1/2 -translate-y-1/2 group">
-              <div className="bg-white rounded-2xl p-6 shadow-xl border-2 border-amber-300 hover:border-amber-400 transition-all hover:scale-110 duration-300">
-                <Database size={40} className="text-amber-600 group-hover:scale-110 transition-transform" />
+              <div className="bg-white rounded-2xl p-6 shadow-xl hover:scale-110 transition-all duration-300 border-2" style={{ borderColor: '#4591ce' }}>
+                <Database size={44} style={{ color: '#4591ce' }} strokeWidth={2} className="group-hover:scale-110 transition-transform" />
                 <div className="text-sm font-bold text-slate-800 mt-3">Database</div>
               </div>
             </div>
 
             {/* Center: Superbot with glow */}
             <div className="relative z-10">
-              <div className="absolute inset-0 bg-amber-400 rounded-2xl blur-xl opacity-40 animate-pulse"></div>
-              <div className="relative h-40 w-40 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-2xl flex flex-col items-center justify-center shadow-2xl transform hover:rotate-3 transition-transform duration-300">
-                <Phone size={48} className="text-white mb-3" />
-                <div className="text-white text-sm font-bold">Superbot</div>
+              <div className="absolute inset-0 rounded-2xl blur-2xl opacity-40 animate-pulse" style={{ backgroundColor: '#fdcb16' }}></div>
+              <div className="relative h-44 w-44 rounded-2xl flex flex-col items-center justify-center shadow-2xl transform hover:rotate-3 transition-transform duration-300" style={{ background: 'linear-gradient(135deg, #fdcb16 0%, #e6b800 100%)' }}>
+                <Phone size={56} className="text-slate-900 mb-3" strokeWidth={2.5} />
+                <div className="text-slate-900 text-base font-bold">Superbot</div>
               </div>
-              <div className="absolute -top-4 -right-4 bg-green-500 h-8 w-8 rounded-full flex items-center justify-center shadow-lg animate-bounce">
-                <CheckCircle size={20} className="text-white" />
+              <div className="absolute -top-4 -right-4 h-10 w-10 rounded-full flex items-center justify-center shadow-lg animate-bounce" style={{ backgroundColor: '#4591ce' }}>
+                <CheckCircle size={24} className="text-white" strokeWidth={2.5} />
               </div>
             </div>
 
             {/* Right: CRM */}
             <div className="absolute right-8 top-1/2 -translate-y-1/2 group">
-              <div className="bg-white rounded-2xl p-6 shadow-xl border-2 border-amber-300 hover:border-amber-400 transition-all hover:scale-110 duration-300">
-                <Settings size={40} className="text-amber-600 group-hover:rotate-90 transition-transform duration-500" />
+              <div className="bg-white rounded-2xl p-6 shadow-xl hover:scale-110 transition-all duration-300 border-2" style={{ borderColor: '#fdcb16' }}>
+                <Settings size={44} style={{ color: '#fdcb16' }} strokeWidth={2} className="group-hover:rotate-90 transition-transform duration-500" />
                 <div className="text-sm font-bold text-slate-800 mt-3">CRM</div>
               </div>
             </div>
 
             {/* Animated Connection Lines */}
-            <div className="absolute top-1/2 left-24 w-20">
-              <div className="border-t-4 border-dashed border-amber-400 animate-dash"></div>
+            <div className="absolute top-1/2 left-28 w-24">
+              <div className="border-t-4 border-dashed animate-dash" style={{ borderColor: '#fdcb16' }}></div>
             </div>
-            <div className="absolute top-1/2 right-24 w-20">
-              <div className="border-t-4 border-dashed border-amber-400 animate-dash"></div>
+            <div className="absolute top-1/2 right-28 w-24">
+              <div className="border-t-4 border-dashed animate-dash" style={{ borderColor: '#fdcb16' }}></div>
             </div>
           </div>
 
           {/* Status Messages with animation */}
-          <div className="absolute bottom-6 left-6 bg-white rounded-xl px-4 py-3 shadow-xl text-sm border-2 border-green-200 animate-slide-up">
+          <div className="absolute bottom-6 left-6 bg-white rounded-xl px-5 py-3 shadow-xl text-sm animate-slide-up border-2" style={{ borderColor: '#4591ce' }}>
             <div className="flex items-center gap-2">
-              <div className="h-3 w-3 bg-green-500 rounded-full animate-pulse"></div>
+              <div className="h-3 w-3 rounded-full animate-pulse" style={{ backgroundColor: '#4591ce' }}></div>
               <span className="text-slate-800 font-bold">Verifying DOB...</span>
             </div>
           </div>
-          <div className="absolute top-6 right-6 bg-white rounded-xl px-4 py-3 shadow-xl text-sm border-2 border-blue-200 animate-slide-down">
+          <div className="absolute top-6 right-6 bg-white rounded-xl px-5 py-3 shadow-xl text-sm animate-slide-down border-2" style={{ borderColor: '#fdcb16' }}>
             <div className="flex items-center gap-2">
-              <div className="h-3 w-3 bg-blue-500 rounded-full animate-pulse"></div>
+              <div className="h-3 w-3 rounded-full animate-pulse" style={{ backgroundColor: '#fdcb16' }}></div>
               <span className="text-slate-800 font-bold">API Response: &lt;2s</span>
             </div>
           </div>
@@ -144,21 +137,18 @@ const SuperbotFeatures = () => {
       description: 'When a user says "Wait, let me find my wallet," Superbot waits. It listens for the "Hello" hotword to resume naturally. No awkward timeouts, no robotic interruptions—just natural conversation.',
       badge: 'INTELLIGENT',
       icon: Clock,
-      iconBg: 'bg-green-100',
-      iconColor: 'text-green-600',
-      gradientFrom: 'from-green-500',
-      gradientTo: 'to-emerald-500',
+      primaryColor: '#4591ce',
       mainVisual: (
-        <div className="relative w-full h-80 bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 border-green-200 shadow-xl hover:shadow-2xl transition-shadow duration-500">
+        <div className="relative w-full h-80 bg-gradient-to-br from-blue-50 to-slate-50 rounded-3xl p-8 flex items-center justify-center overflow-hidden border-2 shadow-xl hover:shadow-2xl transition-all duration-500" style={{ borderColor: '#4591ce' }}>
           {/* Conversation Flow */}
           <div className="relative w-full h-full flex flex-col justify-between">
             {/* User Message */}
-            <div className="bg-white rounded-2xl rounded-tl-sm p-5 shadow-xl max-w-xs border-2 border-slate-200 hover:border-slate-300 transition-colors animate-slide-right">
+            <div className="bg-white rounded-2xl rounded-tl-sm p-6 shadow-xl max-w-xs border-2 hover:border-slate-300 transition-colors animate-slide-right" style={{ borderColor: '#4591ce' }}>
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-10 w-10 bg-gradient-to-br from-slate-300 to-slate-400 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md">
+                <div className="h-11 w-11 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md" style={{ background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)' }}>
                   U
                 </div>
-                <span className="text-sm text-slate-600 font-semibold">User</span>
+                <span className="text-sm font-semibold" style={{ color: '#4591ce' }}>User</span>
               </div>
               <p className="text-base text-slate-800 font-medium">"Wait, let me find my wallet..."</p>
             </div>
@@ -166,42 +156,43 @@ const SuperbotFeatures = () => {
             {/* Pause Indicator with pulse */}
             <div className="self-center">
               <div className="relative">
-                <div className="absolute inset-0 bg-green-400 rounded-full blur-xl opacity-40 animate-pulse"></div>
-                <div className="relative bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl px-8 py-4 shadow-2xl">
+                <div className="absolute inset-0 rounded-full blur-2xl opacity-30 animate-pulse" style={{ backgroundColor: '#fdcb16' }}></div>
+                <div className="relative rounded-2xl px-10 py-5 shadow-2xl" style={{ background: 'linear-gradient(135deg, #fdcb16 0%, #e6b800 100%)' }}>
                   <div className="flex items-center gap-3">
-                    <Clock size={24} className="text-white animate-pulse" />
-                    <span className="text-white font-bold text-lg">Paused</span>
+                    <Clock size={28} className="text-slate-900 animate-pulse" strokeWidth={2.5} />
+                    <span className="text-slate-900 font-bold text-xl">Paused</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Resume Trigger */}
-            <div className="self-end bg-white rounded-2xl rounded-br-sm p-5 shadow-xl max-w-xs border-2 border-green-300 hover:border-green-400 transition-colors animate-slide-left">
+            <div className="self-end bg-white rounded-2xl rounded-br-sm p-6 shadow-xl max-w-xs border-2 hover:border-yellow-400 transition-colors animate-slide-left" style={{ borderColor: '#fdcb16' }}>
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-10 w-10 bg-gradient-to-br from-slate-300 to-slate-400 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md">
-                  U
+                <div className="h-11 w-11 rounded-full flex items-center justify-center text-sm font-bold shadow-md" style={{ background: 'linear-gradient(135deg, #fdcb16 0%, #e6b800 100%)' }}>
+                  <span className="text-slate-900">U</span>
                 </div>
-                <span className="text-sm text-slate-600 font-semibold">User</span>
+                <span className="text-sm font-semibold" style={{ color: '#fdcb16' }}>User</span>
               </div>
               <p className="text-base text-slate-800 font-bold">"Hello!"</p>
               <div className="mt-3 flex items-center gap-2">
-                <div className="h-2 w-2 bg-green-500 rounded-full animate-bounce"></div>
-                <div className="h-2 w-2 bg-green-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                <div className="h-2 w-2 bg-green-500 rounded-full animate-bounce" style={{animationDelay: '0.4s'}}></div>
-                <span className="text-sm text-green-600 ml-2 font-bold">Resuming...</span>
+                <div className="h-2.5 w-2.5 rounded-full animate-bounce" style={{ backgroundColor: '#4591ce' }}></div>
+                <div className="h-2.5 w-2.5 rounded-full animate-bounce" style={{ animationDelay: '0.2s', backgroundColor: '#4591ce' }}></div>
+                <div className="h-2.5 w-2.5 rounded-full animate-bounce" style={{ animationDelay: '0.4s', backgroundColor: '#4591ce' }}></div>
+                <span className="text-sm ml-2 font-bold" style={{ color: '#4591ce' }}>Resuming...</span>
               </div>
             </div>
 
             {/* Wave Animation */}
-            <div className="absolute top-1/2 right-8 flex gap-1.5">
+            <div className="absolute top-1/2 right-8 flex gap-2">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className="w-2 bg-gradient-to-t from-green-400 to-emerald-400 rounded-full animate-wave shadow-lg"
+                  className="w-2.5 rounded-full animate-wave shadow-lg"
                   style={{
                     height: `${Math.random() * 30 + 20}px`,
-                    animationDelay: `${i * 0.1}s`
+                    animationDelay: `${i * 0.1}s`,
+                    background: i % 2 === 0 ? '#4591ce' : '#fdcb16'
                   }}
                 ></div>
               ))}
@@ -219,34 +210,35 @@ const SuperbotFeatures = () => {
   ];
 
   return (
-    <div className="min-h-screen  from-white  to-white">
+    <div className="min-h-screen bg-white">
       {/* Hero Section with enhanced styling */}
-      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-                  <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-50 to-orange-50 text-sm font-bold px-6 py-3 rounded-full mb-8 border-2 shadow-lg hover:shadow-xl transition-shadow" style={{color: '#4591ce', borderColor: '#4591ce'}}>
-          <Sparkles size={18} />
+      <div className="w-full max-w-[1600px] mx-auto px-4 lg:px-8 xl:px-12 py-20 lg:py-28 text-center">
+        <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-50 to-yellow-50 text-sm font-bold px-6 py-3 rounded-full mb-8 border-2 shadow-lg hover:shadow-xl transition-shadow" style={{ color: '#4591ce', borderColor: '#4591ce' }}>
+          <Sparkles size={18} strokeWidth={2.5} />
           ENGINEERED FOR IMPACT
         </div>
-        <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 mb-8 leading-tight">
           Voice AI that's Fast, Accurate, and<br />
-          <span className="italic" style={{color: '#4591ce'}}>
+          <span className="italic" style={{ color: '#4591ce' }}>
             Contextually Relevant
           </span>
         </h1>
-        <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-xl lg:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
           Experience the future of customer interactions with AI that understands, adapts, and delivers.
         </p>
       </div>
 
       {/* Features Section with improved layout */}
-      <div className="max-w-7xl mx-auto px-4 pb-24">
+      <div className="w-full max-w-[1600px] mx-auto px-4 lg:px-8 xl:px-12 pb-24 lg:pb-32">
         {features.map((feature, index) => {
           const IconComponent = feature.icon;
           const isEven = index % 2 === 0;
+          const isBlue = feature.primaryColor === '#4591ce';
 
           return (
             <div 
               key={feature.id}
-              className={`mb-32 last:mb-0 flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-16 items-center`}
+              className={`mb-32 lg:mb-40 last:mb-0 flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-20 items-center`}
               onMouseEnter={() => setHoveredFeature(feature.id)}
               onMouseLeave={() => setHoveredFeature(null)}
             >
@@ -256,19 +248,24 @@ const SuperbotFeatures = () => {
               </div>
 
               {/* Content Side */}
-              <div className="w-full lg:w-1/2 space-y-6">
+              <div className="w-full lg:w-1/2 space-y-6 lg:space-y-8">
                 <div>
-                  <div className={`inline-flex items-center gap-2 ${feature.iconBg} ${feature.iconColor} px-5 py-2.5 rounded-full mb-6 shadow-md hover:shadow-lg transition-shadow`}>
-                    <IconComponent size={22} />
-                    <span className="text-sm font-bold">{feature.badge}</span>
+                  <div className={`inline-flex items-center gap-2 px-6 py-3 rounded-full mb-0 shadow-lg hover:shadow-xl transition-shadow border-2`} 
+                    style={{ 
+                      backgroundColor: isBlue ? 'rgba(69, 145, 206, 0.1)' : 'rgba(253, 203, 22, 0.1)',
+                      color: feature.primaryColor,
+                      borderColor: feature.primaryColor
+                    }}>
+                    <IconComponent size={22} strokeWidth={2.5} />
+                    <span className="text-sm font-bold tracking-wider">{feature.badge}</span>
                   </div>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight" style={{color: '#4591ce'}}>
+                <h2 className="text-3xl md:text-3xl lg:text-3xl font-black mb-2 lg:mb-6 leading-tight" style={{ color: '#4591ce' }}>
                   {feature.title}
                 </h2>
                 
-                <p className="text-lg text-slate-700 mb-8 leading-relaxed">
+                <p className="text-lg lg:text-xl text-slate-700 mb-2 leading-relaxed">
                   {feature.description}
                 </p>
 
@@ -276,10 +273,13 @@ const SuperbotFeatures = () => {
                   {feature.highlights.map((highlight, idx) => (
                     <div 
                       key={idx}
-                      className="flex items-start gap-3 py-2"
+                      className="flex items-start gap-2 py-1 group"
                     >
-                      <CheckCircle size={20} className="text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-slate-700 text-base">{highlight}</span>
+                      <div className="relative flex-shrink-0 mt-0 mb-0">
+                        <div className="absolute inset-0 rounded-full blur-md opacity-0 group-hover:opacity-30 transition-opacity" style={{ backgroundColor: '#fdcb16' }}></div>
+                        <CheckCircle size={22} className="relative" style={{ color: '#fdcb16' }} strokeWidth={2.5} />
+                      </div>
+                      <span className="text-slate-700 text-base lg:text-lg font-medium">{highlight}</span>
                     </div>
                   ))}
                 </div>
@@ -290,16 +290,39 @@ const SuperbotFeatures = () => {
       </div>
 
       {/* Enhanced CTA Section */}
-      
+      <div className="w-full max-w-[1600px] mx-auto px-4 lg:px-8 xl:px-12 pb-24">
+        <div className="relative rounded-3xl p-12 lg:p-20 text-center overflow-hidden shadow-2xl" style={{ background: 'linear-gradient(135deg, #4591ce 0%, #3a7ab8 100%)' }}>
+          {/* Background Pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute inset-0" style={{
+              backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
+              backgroundSize: '32px 32px'
+            }}></div>
+          </div>
+
+          <div className="relative z-10">
+            <h3 className="text-3xl lg:text-5xl font-black text-white mb-6">
+              Ready to Transform Your Customer Experience?
+            </h3>
+            <p className="text-blue-100 text-lg lg:text-xl mb-10 max-w-3xl mx-auto leading-relaxed">
+              Join leading companies using Superbot to deliver exceptional voice AI experiences.
+            </p>
+            <button className="group px-10 py-5 font-bold rounded-full transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 inline-flex items-center gap-3 text-lg" style={{ backgroundColor: '#fdcb16', color: '#1e293b' }}>
+              Get Started Today
+              <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform duration-300" strokeWidth={2.5} />
+            </button>
+          </div>
+        </div>
+      </div>
 
       <style jsx>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
+          50% { transform: translateY(-12px); }
         }
         @keyframes float-delayed {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
+          50% { transform: translateY(-12px); }
         }
         @keyframes dash {
           0% { stroke-dashoffset: 100; }

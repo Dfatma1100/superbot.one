@@ -60,10 +60,10 @@ export default function ProductPage() {
 
       {/* --- ROI SECTION: Turn Efficiency into Profit --- */}
       <main className="container mx-auto px-6 -mt-12 relative z-20 pb-20">
-         <Feature />
+          <Feature />
           <Feature1 />
           <Dashboard />
-         <VoiceAISection />
+        
         <div className="bg-gradient-to-br from-[#4591ce]/5 via-white to-[#4591ce]/5 rounded-3xl  p-8 lg:p-16 border border-[#4591ce]/10">
           {/* Section Header */}
           <div className="flex justify-center mb-12">
@@ -196,6 +196,8 @@ export default function ProductPage() {
           </div>
         </div>
       </main>
+       <VoiceAISection />
+       
     </div>
   );
 }
