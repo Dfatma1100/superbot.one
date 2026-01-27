@@ -1,7 +1,14 @@
 import React from "react";
 import { Briefcase, ArrowRight, MapPin, Clock, Users } from "lucide-react";
-
+import { useSEO } from "../../src/utils/useSEO";
 export default function CareersPage() {
+  useSEO({
+    title: "Careers | Voice AI That Speaks India | Superbot",
+    description: "SuperBot, the AI Voice Bot & Conversational AI Platform...",
+    keywords: ["Superbot", "Voice AI That Speaks India", "About", "Technology", "India", "aivoicebot", "voicebot"],
+    // image: "https://superbot.one/assets/img/og-about.jpg",  // 👈 Ya image URL
+    url: "https://superbot.one/careers"
+  });
   
   const trendingJobs = [
     { id: 1, title: "SEO Executive", type: "FULL TIME", experience: "6 Months - 2 Years", workType: "On Site", location: "jaipur" },
@@ -63,7 +70,7 @@ export default function CareersPage() {
         .info-item svg { color: #f59e0b; }
       `}</style>
 
-      <header className="relative pt-32 pb-24 overflow-hidden bg-gradient-to-br from-[#0b5a7b] via-[#4591ce] to-[#0b5a7b]">
+      <header className="relative pt-12 pb-24 overflow-hidden bg-gradient-to-br from-[#0b5a7b] via-[#4591ce] to-[#0b5a7b]">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
         </div>
@@ -72,10 +79,10 @@ export default function CareersPage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-widest mb-6 border border-white/30 backdrop-blur-md">
               <Briefcase size={14} /> Join Our Team
             </div>
-            <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1] text-white">
+            <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1] text-white">
               Career <span className="text-[#fdcb16]">With Us</span>
             </h1>
-            <p className="text-lg text-white/90 leading-relaxed max-w-xl font-medium border-l-4 border-[#fdcb16] pl-5">
+            <p className="text-md text-white/90 leading-relaxed max-w-xl font-medium border-l-4 border-[#fdcb16] pl-5">
               Join a team that values innovation, collaboration, and growth. Explore exciting opportunities at Superbot.
             </p>
           </div>

@@ -256,8 +256,8 @@ export default function VoiceBotNavbar() {
                 }}
                 title="Launch Voice Assistant Demo"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  <Mic className="w-5 h-5" />
+                <span className="relative z-10 flex items-center gap-2 text-[14px]">
+                  <Mic className="w-4 h-4" />
                   Talk to Superbot
                 </span>
                 <div 

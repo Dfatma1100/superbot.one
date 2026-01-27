@@ -1,7 +1,15 @@
 import React from "react";
 import { Award, Sparkles } from "lucide-react";
-
+import { useSEO } from "../../src/utils/useSEO";
 export default function AwardsPage() {
+  useSEO({
+    title: "Awards and Recognitions | Voice AI That Speaks India | Superbot",
+    description: "We are a leading Conversational AI Platform &amp;amp; are committed to providing exceptional products &amp;amp; services. This has led to several awards &amp;amp; recognitions.",
+    keywords: ["Superbot", "Voice AI That Speaks India", "About", "Technology", "India", "aivoicebot", "voicebot"],
+    // image: "https://superbot.one/assets/img/og-about.jpg",  // 👈 Ya image URL
+    url: "https://superbot.one/awards-recognition"
+  });
+  
   const awards = [
     {
       title: "ISO/IEC 27001:2013",
@@ -113,11 +121,11 @@ export default function AwardsPage() {
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4591ce]/20 text-[#4591ce] text-[10px] font-bold uppercase tracking-widest mb-6 border border-[#4591ce]/30 backdrop-blur-md">
                     <Sparkles size={12} /> Excellence & Recognition
                   </div>
-                  <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+                  <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1]">
                     Awards and  <br />
                     <span className="text-[#4591ce]">Recognition</span>
                   </h1>
-                  <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+                  <p className="text-md text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
                    Celebrating our journey of innovation and excellence in AI-powered solutions for Bharat.
                   </p>
                 </div>
@@ -160,9 +168,10 @@ export default function AwardsPage() {
                     <h3 className="md:text-xl sm:text-lg text-base font-medium leading-6 mb-2">
                       {award.title}
                     </h3>
-                    <p className="sm:text-base text-sm leading-6 line-clamp-4 text-ellipsis text-slate-600">
+                    <p className="text-gray-600 text-sm leading-relaxed mb-5 group-hover:text-gray-800 transition-colors duration-300">{award.description}</p>
+                    {/* <p className="sm:text-base text-[12px] leading-6 line-clamp-4 text-ellipsis text-slate-400">
                       {award.description}
-                    </p>
+                    </p> */}
                   </div>
                 </div>
               </div>

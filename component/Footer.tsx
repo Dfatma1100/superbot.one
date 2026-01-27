@@ -61,23 +61,26 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
             
-            <div className="lg:col-span-1">
-              <Link href="/" className="inline-block mb-6 group">
-                <span className="text-2xl font-bold text-gray-900 group-hover:text-[#4591ce] transition-colors duration-300">SuperBot</span>
-              </Link>
-              
-              <div className="flex gap-3 mt-4">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-md bg-white hover:scale-110 hover:shadow-lg transition-all duration-300" style={{ color: social.color }} aria-label={social.name}>
-                      <Icon size={18} />
-                    </a>
-                  );
-                })}
+            
+ <div>
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Contact Us</h3>
+              <div className="space-y-3">
+                <a href="tel:+918645662777" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">+91-8645662777 (India)</span>
+                </a>
+                <a href="tel:+14157024085" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">+1-415-7024085 (USA)</span>
+                </a>
+                <a href="mailto:sales@superbot.one" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
+                  <FaEnvelope className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">sales@superbot.one</span>
+                </a>
               </div>
-            </div>
 
+             
+            </div>
             <div>
               <h3 className="text-[#4591ce] font-semibold text-base mb-4">Products</h3>
               <ul className="space-y-2.5">
@@ -116,26 +119,22 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            <div>
-              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Contact Us</h3>
-              <div className="space-y-3">
-                <a href="tel:+918645662777" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
-                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">+91-8645662777 (India)</span>
-                </a>
-                <a href="tel:+14157024085" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
-                  <FaMobile className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">+1-415-7024085 (USA)</span>
-                </a>
-                <a href="mailto:sales@superbot.one" className="flex items-center text-gray-700 hover:text-[#4591ce] text-sm transition-all duration-300 group">
-                  <FaEnvelope className="mr-2 text-[#4591ce] group-hover:scale-110 transition-transform duration-300" size={14} />
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">sales@superbot.one</span>
-                </a>
+<div className="lg:col-span-1">
+              <h3 className="text-[#4591ce] font-semibold text-base mb-4">Connect Us</h3>
+              
+              
+              <div className="flex gap-3 mt-0">
+                {socialLinks.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-md bg-white hover:scale-110 hover:shadow-lg transition-all duration-300" style={{ color: social.color }} aria-label={social.name}>
+                      <Icon size={18} />
+                    </a>
+                  );
+                })}
               </div>
-
-             
             </div>
+           
           </div>
 
           <div className="mt-16 pt-8 border-t border-gray-300">

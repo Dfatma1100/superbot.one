@@ -1,9 +1,14 @@
 import React, { useState } from "react";
 import { Newspaper, Calendar, ArrowRight } from "lucide-react";
-
+import { useSEO } from "../../src/utils/useSEO";
 export default function NewsMediaPage() {
   const [itemsToShow, setItemsToShow] = useState(8);
-
+ useSEO({
+  title: "Media and Press Releases | Voice AI That Speaks India | Superbot",
+  description: "Read about our latest developments in the Conversation AI space, our thoughts, growth stories, &amp;amp; ambitious goals to revolutionize calling with AI voice bots.&quot;",
+  keywords: ["Superbot", "Voice AI That Speaks India", "About", "Technology", "India", "aivoicebot", "voicebot"],
+  url: "https://superbot.one/in-media"
+});
   const allNews = [
     {
       logo: "assets/in-media/tg-logo.png",
@@ -144,11 +149,11 @@ export default function NewsMediaPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4591ce]/20 text-[#4591ce] text-[10px] font-bold uppercase tracking-widest mb-6 border border-[#4591ce]/30 backdrop-blur-md">
               <Newspaper size={12} /> Media Coverage
             </div>
-            <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+            <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1]">
               News & 
                <span className="text-[#fdcb16]"> Media</span>
             </h1>
-            <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+            <p className="text-md text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
               Explore our journey through the eyes of leading media publications across India.
             </p>
           </div>

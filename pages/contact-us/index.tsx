@@ -27,7 +27,7 @@ export default function ContactUsPage() {
   return (
     <div className="min-h-screen bg-[#FDFDFD] text-slate-900 font-sans selection:bg-[#4591ce]/10">
       {/* --- HERO BANNER (With Image Integration) --- */}
-      <header className="relative pt-12 pb-24 overflow-hidden bg-[#4591CE] text-white">
+      <header className="relative pt-12 pb-12 overflow-hidden bg-[#4591CE] text-white">
         {/* Banner Image as Background */}
         <div className="absolute inset-0 z-0">
           <img
@@ -46,11 +46,11 @@ export default function ContactUsPage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4591ce]/20 text-[#4591ce] text-[10px] font-bold uppercase tracking-widest mb-6 border border-[#4591ce]/30 backdrop-blur-md">
                 <Sparkles size={12} /> Bharat's Sovereign Voice AI
               </div>
-              <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+              <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1]">
                 Voice AI That <br />
                 <span className="text-[#4591ce]">Speaks India.</span>
               </h1>
-              <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+              <p className="text-md text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
                 Built entirely in-house for the 1.4 billion voices of Bharat.
                 Native. Sovereign. Infinite.
               </p>

@@ -1,6 +1,14 @@
 import React, { useEffect } from 'react';
 import { ArrowRight, CheckCircle, TrendingUp, Filter } from 'lucide-react';
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'wistia-player': any;
+    }
+  }
+}
+
 const HumanAiSection = () => {
   useEffect(() => {
     const script1 = document.createElement("script");

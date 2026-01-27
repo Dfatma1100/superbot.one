@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Sparkles } from "lucide-react";
 import Contact from "@/component/Icons/Contact";
 import Call from "@/component/Icons/Call";
@@ -10,15 +10,34 @@ import VoiceAISection from "@/component/VoiceAISection";
 import Feature from "@/component/Feature";
 import Feature1 from "@/component/Feature1";
 import Dashboard from "@/component/Dashboard";
-
-
-
+import { useSEO } from "../../../src/utils/useSEO";
 
 export default function ProductPage() {
+  const BRAND_COLOR = "#4a7fc4";
+  const GOLD_COLOR = "#fdcb16";
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+  useSEO({
+    title: "Telephonic Agent | Voice AI That Speaks India | Superbot",
+    description: "SuperBot, the AI Voice Bot & Conversational AI Platform...",
+    keywords: [
+      "Superbot",
+      "Voice AI That Speaks India",
+      "Product",
+      "Technology",
+      "India",
+      "aivoicebot",
+      "voicebot",
+    ],
+    // image: "https://superbot.one/assets/img/og-about.jpg",  // 👈 Ya image URL
+    url: "https://superbot.one/products/telephonic-agent",
+  });
   return (
     <div className="min-h-screen bg-[#FDFDFD] text-slate-900 font-sans selection:bg-[#4591ce]/10">
       {/* --- HERO BANNER (With Image Integration) --- */}
-      <header className="relative pt-12 pb-24 overflow-hidden bg-[#4591CE] text-white">
+      <header className="relative pt-12 pb-12 overflow-hidden bg-[#4591CE] text-white">
         {/* Banner Image as Background */}
         <div className="absolute inset-0 z-0">
           <img
@@ -37,11 +56,11 @@ export default function ProductPage() {
                 <Sparkles size={12} />
                 Voice AI That Speaks India
               </div>
-              <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+              <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1]">
                 Scale Your Call
                 <span className="text-[#4591ce]"> Center to Infinity</span>
               </h1>
-              <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+              <p className="text-md text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
                 Built entirely in-house for the 1.4 billion voices of Bharat.
                 Native. Sovereign. Infinite.
               </p>
@@ -59,11 +78,11 @@ export default function ProductPage() {
       </header>
 
       {/* --- ROI SECTION: Turn Efficiency into Profit --- */}
-      <main className="container mx-auto px-6 -mt-12 relative z-20 pb-20">
-          <Feature />
-          <Feature1 />
-          <Dashboard />
-        
+      <main className="container mx-auto px-6 -mt-12 relative z-20 pb-0">
+        <Feature />
+        <Feature1 />
+        <Dashboard />
+
         <div className="bg-gradient-to-br from-[#4591ce]/5 via-white to-[#4591ce]/5 rounded-3xl  p-8 lg:p-16 border border-[#4591ce]/10">
           {/* Section Header */}
           <div className="flex justify-center mb-12">
@@ -83,9 +102,18 @@ export default function ProductPage() {
                 </svg>
                 Success-Driven
               </div>
-              <h2 className="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                Turn Efficiency into Profit
-              </h2>
+              <header
+                className={`text-center mb-16 ${isVisible ? "animate-fadeInUp" : "opacity-0"}`}
+              >
+                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                  Turn <span style={{ color: BRAND_COLOR }}>Efficiency</span>{" "}
+                  <span style={{ color: GOLD_COLOR }}>Profit</span>
+                </h1>
+                <div
+                  className="w-20 h-1 mx-auto rounded-full mb-6 shimmer-line"
+                  style={{ backgroundColor: BRAND_COLOR }}
+                ></div>
+              </header>
             </div>
           </div>
 
@@ -95,9 +123,8 @@ export default function ProductPage() {
             <div className="space-y-6">
               {/* Card 1: 50% */}
               <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-
                 <Contact />
-                <h3 className="text-5xl font-black text-slate-900 mb-2">50%</h3>
+                <h3 className="text-4xl font-black text-600 mb-2">50%</h3>
                 <p className="text-slate-600 font-medium leading-snug">
                   Bring down Errors & Inaccuracies by 50%
                 </p>
@@ -106,7 +133,7 @@ export default function ProductPage() {
               {/* Card 2: 90% */}
               <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                 <Call />
-                <h3 className="text-5xl font-black text-slate-900 mb-2">90%</h3>
+                <h3 className="text-4xl font-black text-600 mb-2">90%</h3>
                 <p className="text-slate-600 font-medium leading-snug">
                   Automate Inbound/Outbound Calls by 90%
                 </p>
@@ -118,7 +145,7 @@ export default function ProductPage() {
               {/* Card 3: 70% */}
               <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                 <Time />
-                <h3 className="text-5xl font-black text-slate-900 mb-2">70%</h3>
+                <h3 className="text-4xl font-black text-600 mb-2">70%</h3>
                 <p className="text-slate-600 font-medium leading-snug">
                   Decrease Average Handling Time (AHT) by 70%
                 </p>
@@ -136,11 +163,7 @@ export default function ProductPage() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <path
-                      opacity="0.48"
-                      d="M1 24L1 0"
-                      stroke="#FDCB16"
-                    ></path>
+                    <path opacity="0.48" d="M1 24L1 0" stroke="#FDCB16"></path>
                   </svg>
 
                   {/* Left Line */}
@@ -168,7 +191,7 @@ export default function ProductPage() {
                   </svg>
 
                   {/* Center Image */}
-                 <Roi />
+                  <Roi />
                 </div>
               </div>
             </div>
@@ -177,8 +200,8 @@ export default function ProductPage() {
             <div className="space-y-6">
               {/* Card 4: 55% */}
               <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-               <Phone />
-                <h3 className="text-5xl font-black text-slate-900 mb-2">55%</h3>
+                <Phone />
+                <h3 className="text-4xl font-black text-600 mb-2">55%</h3>
                 <p className="text-slate-600 font-medium leading-snug">
                   Drop Call Abandonment Rates by 55%
                 </p>
@@ -186,8 +209,8 @@ export default function ProductPage() {
 
               {/* Card 5: 80% */}
               <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-               <Reduce />
-                <h3 className="text-5xl font-black text-slate-900 mb-2">80%</h3>
+                <Reduce />
+                <h3 className="text-4xl font-black text-600 mb-2">80%</h3>
                 <p className="text-slate-600 font-medium leading-snug">
                   Reduce Customer Effort Score (CES) by 80%
                 </p>
@@ -196,8 +219,7 @@ export default function ProductPage() {
           </div>
         </div>
       </main>
-       <VoiceAISection />
-       
+      <VoiceAISection />
     </div>
   );
 }

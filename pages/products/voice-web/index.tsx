@@ -19,11 +19,25 @@ import VoiceAISection from "@/component/VoiceAISection";
 import Feature from "@/component/Feature";
 import Feature1 from "@/component/Feature1";
 import Dashboard from "@/component/Dashboard";
-
+import { useSEO } from "../../../src/utils/useSEO";
 export default function VoiceWeb() {
   const [activeStep, setActiveStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-
+  useSEO({
+    title: "Superbot Voice Assistant (Web) | Voice AI That Speaks India | Superbot",
+    description: "SuperBot, the AI Voice Bot & Conversational AI Platform...",
+    keywords: [
+      "Superbot",
+      "Voice AI That Speaks India",
+      "Product",
+      "Technology",
+      "India",
+      "aivoicebot",
+      "voicebot",
+    ],
+    // image: "https://superbot.one/assets/img/og-about.jpg",  // 👈 Ya image URL
+    url: "https://superbot.one/products/telephonic-agent",
+  });
   const steps = [
     {
       id: 1,
@@ -65,7 +79,7 @@ export default function VoiceWeb() {
   return (
     <div className="min-h-screen bg-[#FDFDFD] text-slate-900 font-sans selection:bg-[#4591ce]/10">
       {/* --- HERO BANNER (With Image Integration) --- */}
-      <header className="relative pt-12 pb-24 overflow-hidden bg-[#4591CE] text-white">
+      <header className="relative pt-12 pb-12 overflow-hidden bg-[#4591CE] text-white">
         {/* Banner Image as Background */}
         <div className="absolute inset-0 z-0">
           <img
@@ -84,11 +98,11 @@ export default function VoiceWeb() {
                 <Sparkles size={12} />
                 Voice AI That Speaks India
               </div>
-              <h1 className="text-5xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+              <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tighter leading-[1.1]">
                 Turn Your Website
                 <span className="text-[#4591ce]"> into a Concierge</span>
               </h1>
-              <p className="text-lg text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
+              <p className="text-md text-slate-300 leading-relaxed max-w-xl font-medium border-l-2 border-[#fdcb16] pl-5">
                 This isn't a passive screen reader (like UserWay). This is an
                 active agent. It fills forms, navigates pages, and executes
                 tasks.
@@ -107,8 +121,8 @@ export default function VoiceWeb() {
       </header>
 
       {/* --- INTERACTIVE USE CASE DEMO --- */}
-      <main className="container mx-auto px-6 -mt-12 relative z-20">
-        <section className="py-16 lg:py-20">
+      <main className="container mx-auto px-6 -mt-12 relative z-20 pb-0">
+        <section className="pt-20 pb-10">
           <div className="w-full max-w-[1600px] mx-auto">
             {/* Compact Section Header */}
             <div className="text-center mb-12">
@@ -124,7 +138,7 @@ export default function VoiceWeb() {
                   SEE IT IN ACTION
                 </span>
               </div>
-              <h2 className="text-4xl lg:text-5xl font-black mb-4 leading-tight">
+              <h2 className="text-4xl lg:text-4xl font-black mb-4 leading-tight">
                 <span style={{ color: "#4591ce" }}>Voice Command</span> to{" "}
                 <span style={{ color: "#fdcb16" }}>Instant Action</span>
               </h2>
@@ -150,16 +164,14 @@ export default function VoiceWeb() {
                     return (
                       <div
                         key={step.id}
-                        className={`relative group cursor-pointer transition-all duration-500 ${
-                          isActive ? "scale-105" : "scale-100 hover:scale-102"
-                        }`}
+                        className={`relative group cursor-pointer transition-all duration-500 ${isActive ? "scale-105" : "scale-100 hover:scale-102"
+                          }`}
                         onClick={() => setActiveStep(index)}
                       >
                         {/* Simple Card */}
                         <div
-                          className={`relative bg-white rounded-2xl p-5 border-2 transition-all duration-500 ${
-                            isActive ? "shadow-xl" : "shadow-md hover:shadow-lg"
-                          }`}
+                          className={`relative bg-white rounded-2xl p-5 border-2 transition-all duration-500 ${isActive ? "shadow-xl" : "shadow-md hover:shadow-lg"
+                            }`}
                           style={{
                             borderColor: isActive ? step.color : "#e2e8f0",
                           }}
@@ -167,9 +179,8 @@ export default function VoiceWeb() {
                           <div className="flex items-center gap-4">
                             {/* Compact Icon */}
                             <div
-                              className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-md transition-all duration-500 flex-shrink-0 ${
-                                isActive ? "scale-110" : ""
-                              }`}
+                              className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-md transition-all duration-500 flex-shrink-0 ${isActive ? "scale-110" : ""
+                                }`}
                               style={{
                                 background:
                                   isActive || isPast
@@ -519,73 +530,44 @@ export default function VoiceWeb() {
             </div>
 
             {/* Compact Technical Info Section */}
-            <div className="w-full max-w-[1600px] mx-auto px-4 lg:px-8 xl:px-12  mt-16">
-              <div className="relative rounded-3xl p-12 lg:p-20 text-center overflow-hidden shadow-2xl text-white">
-                {/* Background Image */}
+            <div className="w-full max-w-6xl mx-auto px-4 lg:px-6 pb-0 pt-12">
+              <div className="relative rounded-2xl p-8 lg:p-12 text-center overflow-hidden shadow-xl text-white">
                 <div className="absolute inset-0 z-0">
                   <img
                     src="/assets/img/HERO-BG.webp"
                     alt="Background"
                     className="w-full h-full object-cover opacity-50"
                   />
-
-                  {/* Gradient Overlay (same as header) */}
                   <div className="absolute inset-0 bg-gradient-to-r from-[#4591ce]/80 via-[#4591ce]/60 to-transparent"></div>
                 </div>
 
-                {/* Dotted Pattern */}
                 <div className="absolute inset-0 opacity-10 z-0">
                   <div
                     className="absolute inset-0"
                     style={{
                       backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
-                      backgroundSize: "32px 32px",
+                      backgroundSize: "24px 24px",
                     }}
                   ></div>
                 </div>
 
-                {/* Content */}
                 <div className="relative z-10">
-                  <div
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 border"
-                    style={{
-                      borderColor: "#fdcb16",
-                      backgroundColor: "rgba(253, 203, 22, 0.1)",
-                    }}
-                  >
-                    <Zap
-                      size={18}
-                      style={{ color: "#fdcb16" }}
-                      strokeWidth={2.5}
-                    />
-                    <span
-                      className="text-xs font-bold tracking-wider"
-                      style={{ color: "#fdcb16" }}
-                    >
-                      TECHNICAL EDGE
-                    </span>
-                  </div>
-                  <h3 className="text-3xl lg:text-4xl font-black mb-4">
-                    Browser-Based{" "}
-                    <span style={{ color: "#fdcb16" }}>Intelligence</span>
+                  <h3 className="text-2xl lg:text-3xl font-black mb-4">
+                    Browser-Based Intelligence
                   </h3>
 
-                  <p className="text-base lg:text-lg text-white-300 leading-relaxed">
-                    Superbot runs directly on the browser edge, ensuring{" "}
-                    <span className="font-bold" style={{ color: "#fdcb16" }}>
-                      instant interaction with zero latency
-                    </span>
-                    . No server round-trips. <br></br>No delays. Just pure,
-                    lightning-fast voice-to-action conversion.
+                  <p className="text-slate-200 text-base lg:text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+                    Superbot runs directly on the browser edge, ensuring instant interaction with zero latency. No server round-trips.
+                    No delays. Just pure, lightning-fast voice-to-action conversion
                   </p>
 
                   <button
-                    className="group px-10 py-5 font-bold mt-3 rounded-full transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 inline-flex items-center gap-3 text-lg"
+                    className="group px-8 py-4 font-bold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 inline-flex items-center gap-3 text-base"
                     style={{ backgroundColor: "#fdcb16", color: "#1e293b" }}
                   >
                     Get Started Today
                     <ArrowRight
-                      size={24}
+                      size={20}
                       className="group-hover:translate-x-2 transition-transform duration-300"
                       strokeWidth={2.5}
                     />
@@ -593,6 +575,7 @@ export default function VoiceWeb() {
                 </div>
               </div>
             </div>
+
           </div>
         </section>
       </main>

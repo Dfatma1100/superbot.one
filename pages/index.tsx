@@ -23,7 +23,7 @@ export default function Home() {
       {/* HOME PAGE KA PURA SEO YAHAN */}
       <Head>
         {/* Title */}
-        <title>Best AI Voice Bot Platform for CX Automation | Superbot</title>
+        <title>Best Voice AI That Speaks India | Superbot</title>
 
         {/* Description */}
         <meta
