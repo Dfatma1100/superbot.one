@@ -11,6 +11,11 @@ import ProductSection from './HomeProduct';
 import Diff from './Diff';
 import VoiceWeb from './VoiceWeb';
 import HumanAiSection from './HumanAiSection';
+import Banner5 from './Banner5';
+import Banner1 from './Banner1';
+import Banner from './Banner';
+import Banner22 from './Banner22';
+import Different from './Different';
 
 const SuperbotLandingPage = () => {
   const [activeMetric, setActiveMetric] = useState(0);
@@ -112,9 +117,15 @@ const products = [
   return (
     <div className="bg-white">
       {/* Hero Section */}
+         <Banner22/>
+       <Banner/>
+       <Banner2 />
+      <Banner1 />
+      <Banner5 />
       <Banner2 />
 
       {/* Proven Outcomes Section */}
+      <TrinityProductSection />
     <ProductSection />
     {/* <TrinityProductSection /> */}
      
@@ -122,11 +133,11 @@ const products = [
 
 <VoiceWeb />
 <HumanAiSection  />
-{/* <ConversationsAtScaleSection /> */}
+<ConversationsAtScaleSection />
 
  <VoiceAISection />
  
- {/* <Diff /> */}
+ <Different />
 <Different1 />
 
      

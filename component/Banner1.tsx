@@ -1,155 +1,359 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Volume2, Sparkles, ChevronRight, Star } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import {
+  Phone,
+  MessageCircle,
+  User,
+  Globe,
+  Play,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 
-const HeroSection = () => {
-  const [isVisible, setIsVisible] = useState(false);
+export default function SuperbotHero() {
+  const [currentTextIndex, setCurrentTextIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
 
-  // YouTube video ID
-  const youtubeVideoId = "h2w20mTnIGc";
+  const animatedTexts = [
+    "Automate all your calling with Superbot",
+    "Own an AI Powered Virtual Call Centre at Zero Infrastructure Cost",
+    "Reduce your AHT by 70% to witness an Exponential Increase in CSAT",
+    "VoiceBots to drive your entire customer journey",
+    "Own an AI Powered Virtual Call Centre at Zero Infrastructure Cost",
+  ];
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 100);
+    const interval = setInterval(() => {
+      setIsVisible(false);
+      setTimeout(() => {
+        setCurrentTextIndex((prev) => (prev + 1) % animatedTexts.length);
+        setIsVisible(true);
+      }, 500);
+    }, 4000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
     <>
-      {/* Hero Section */}
-      <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#4591ce] via-[#1e3a5f] to-[#0a1628]">
-        
-        {/* Background Effects */}
-        <div className="absolute inset-0">
-  <div 
-    className="absolute inset-0 opacity-10"
-    style={{
-      backgroundImage: "url('/assets/img/HERO-BG.webp')",
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundRepeat: 'no-repeat'
-    }}
-  />
-  <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4591ce] opacity-10 rounded-full blur-3xl" />
-  <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#fdcb16] opacity-10 rounded-full blur-3xl" />
-</div>
+      {/* Hero Section with Dark Blue Gradient */}
+      <div
+        className="relative overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(135deg, #0a1628 0%,#4591ce  40%, #4591ce 100%)",
+        }}
+      >
+        {/* Animated Wave Background */}
+        <div className="absolute inset-0 overflow-hidden opacity-20">
+          <svg
+            className="absolute bottom-0 left-0 w-full h-full"
+            viewBox="0 0 1440 800"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop
+                  offset="0%"
+                  style={{ stopColor: "#4591ce", stopOpacity: 0.4 }}
+                />
+                <stop
+                  offset="100%"
+                  style={{ stopColor: "#2563eb", stopOpacity: 0.1 }}
+                />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#grad1)"
+              d="M0,400 C300,350 600,450 900,400 C1200,350 1440,400 1440,400 L1440,800 L0,800 Z"
+            >
+              <animate
+                attributeName="d"
+                dur="10s"
+                repeatCount="indefinite"
+                values="M0,400 C300,350 600,450 900,400 C1200,350 1440,400 1440,400 L1440,800 L0,800 Z;
+                        M0,450 C300,400 600,500 900,450 C1200,400 1440,450 1440,450 L1440,800 L0,800 Z;
+                        M0,400 C300,350 600,450 900,400 C1200,350 1440,400 1440,400 L1440,800 L0,800 Z"
+              />
+            </path>
+          </svg>
+        </div>
 
-        {/* Grid Pattern Overlay */}
-        <div 
-          className="absolute inset-0 opacity-5" 
-          style={{
-            backgroundImage: 'linear-gradient(#4591ce 1px, transparent 1px), linear-gradient(90deg, #4591ce 1px, transparent 1px)',
-            backgroundSize: '50px 50px'
-          }} 
-        />
+        {/* Main Content */}
+        <div className="relative z-10 container mx-auto px-6 py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left Content */}
+              <div className="text-white">
+                {/* Animated Text as Main Heading */}
+                <div className="mb-8 min-h-[140px] flex items-center">
+                  <h1
+                    className="text-3xl lg:text-5xl font-black leading-tight transition-all duration-500"
+                    style={{
+                      opacity: isVisible ? 1 : 0,
+                      transform: isVisible
+                        ? "translateX(0)"
+                        : "translateX(-20px)",
+                    }}
+                  >
+                    <span className="text-white">
+                      {animatedTexts[currentTextIndex]
+                        .split(" ")
+                        .slice(0, -2)
+                        .join(" ")}{" "}
+                    </span>
+                    <span style={{ color: "#fdcb16" }}>
+                      {animatedTexts[currentTextIndex]
+                        .split(" ")
+                        .slice(-2)
+                        .join(" ")}
+                    </span>
+                  </h1>
+                </div>
 
-        {/* Content */}
-        <div className="relative z-10">
-          
-          {/* Top Badge */}
-          <div className="container mx-auto px-6 pt-8">
-            <div className="flex justify-center">
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full">
-                <Star className="w-4 h-4 text-[#fdcb16] fill-[#fdcb16]" />
-                <span className="text-sm font-semibold text-white/90">
-                  India's Most Advanced AI Platform
-                </span>
+                <p className="text-lg lg:text-xl mb-10 text-blue-100 leading-relaxed">
+                  Deploy intelligent voice agents that handle calls, qualify
+                  leads, and boost conversions 24/7 without human intervention.
+                </p>
+
+                <div className="flex flex-wrap gap-4">
+                  <button
+                    className="px-10 py-4 rounded-full font-bold text-gray-900 shadow-2xl hover:shadow-yellow-500/50 transition-all duration-300 hover:scale-105"
+                    style={{ backgroundColor: "#fdcb16" }}
+                  >
+                    Request a free Demo
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Main Hero Content */}
-          <div className="container mx-auto px-6 py-20">
-            <div className="max-w-7xl mx-auto">
-              
-              {/* Headline Section */}
-              <div className="text-center mb-16">
-                {/* Animated Main Heading */}
-                <h1 
-                  className={`text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight transition-all duration-1000 ${
-                    isVisible 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
+              {/* Right Content - Cards Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                {/* Voice AI Card */}
+                <div
+                  className="backdrop-blur-xl rounded-3xl p-6 border transition-all duration-300 hover:scale-105"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    borderColor: "rgba(255, 255, 255, 0.2)",
+                  }}
                 >
-                  Voice AI That Speaks{' '}
-                  <span className="relative inline-block">
-                    <span className="text-[#fdcb16]">India</span>
-                    <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-[#fdcb16] via-[#fdb916] to-[#4591ce] rounded-full" />
-                  </span>
-                </h1>
-                
-                {/* Animated Subheading */}
-                <p 
-                  className={`text-2xl lg:text-3xl font-bold text-white/80 mb-8 transition-all duration-1000 delay-300 ${
-                    isVisible 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
-                >
-                  Native. Sovereign. <span className="text-[#fdcb16]">Infinite.</span>
-                </p>
+                  <h3 className="text-lg font-bold text-white mb-2">
+                    Agentic Voice AI
+                  </h3>
+                  <p className="text-sm text-blue-100 mb-6">
+                    Natural conversations at the level of your top
+                    representatives
+                  </p>
 
-                {/* Animated Description */}
-                <p 
-                  className={`text-xl text-blue-200 max-w-4xl mx-auto leading-relaxed mb-12 transition-all duration-1000 delay-500 ${
-                    isVisible 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
-                >
-                  The only <span className="font-bold text-white">full-stack Conversational AI platform</span> built entirely in-house. 
-                  No external APIs. No latency. Human-like intelligence for{' '}
-                  <span className="font-bold text-[#fdcb16]">1.4 billion voices</span>.
-                </p>
+                  {/* Waveform Visualization */}
+                  <div className="flex items-center justify-center gap-1 h-20">
+                    {[
+                      4, 8, 12, 16, 20, 24, 20, 16, 12, 8, 4, 8, 12, 16, 12, 8,
+                    ].map((h, i) => (
+                      <div
+                        key={i}
+                        className="w-1 rounded-full"
+                        style={{
+                          height: `${h * 2}px`,
+                          backgroundColor: "#fdcb16",
+                          animation: `pulse ${
+                            1 + i * 0.1
+                          }s ease-in-out infinite alternate`,
+                        }}
+                      ></div>
+                    ))}
+                  </div>
+                </div>
 
-                {/* YouTube Video Player Section */}
-                <div 
-                  className={`max-w-5xl mx-auto mb-12 transition-all duration-1000 delay-700 ${
-                    isVisible 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
+                {/* Chat AI Card */}
+                <div
+                  className="backdrop-blur-xl rounded-3xl p-6 border transition-all duration-300 hover:scale-105"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    borderColor: "rgba(255, 255, 255, 0.2)",
+                  }}
                 >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/20 backdrop-blur-xl">
-                    
-                    {/* YouTube Embed - Proper 16:9 Aspect Ratio */}
-                    <div className="relative w-full h-0" style={{ paddingBottom: '56.25%' }}>
-                      <iframe
-                        className="absolute inset-0 w-full h-full"
-                        src={`https://www.youtube.com/embed/${youtubeVideoId}?rel=0&modestbranding=1`}
-                        title="Superbot AI Demo"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                      />
+                  <h3 className="text-lg font-bold text-white mb-2">
+                    Agentic Chat AI
+                  </h3>
+                  <p className="text-sm text-blue-100 mb-6">
+                    AI Search, Transactions and AI Co-Browsing
+                  </p>
+
+                  {/* Chat Bubbles */}
+                  <div className="space-y-3">
+                    <div
+                      className="backdrop-blur rounded-2xl px-4 py-2 text-xs text-white max-w-[85%]"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+                    >
+                      How can I help you today?
+                    </div>
+                    <div
+                      className="backdrop-blur rounded-2xl px-4 py-2 text-xs text-white max-w-[70%] ml-auto text-right"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+                    >
+                      What's my balance?
                     </div>
                   </div>
                 </div>
 
-                {/* CTA Buttons */}
-                <div 
-                  className={`flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-1000 delay-1000 ${
-                    isVisible 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-10'
-                  }`}
+                {/* Employee AI Card */}
+                <div
+                  className="backdrop-blur-xl rounded-3xl p-6 border transition-all duration-300 hover:scale-105"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    borderColor: "rgba(255, 255, 255, 0.2)",
+                  }}
                 >
-                  <button className="group px-10 py-5 bg-gradient-to-r from-[#fdcb16] to-[#fdb916] text-gray-900 font-bold rounded-full shadow-2xl shadow-[#fdcb16]/30 hover:shadow-[#fdcb16]/50 hover:scale-105 transition-all flex items-center gap-3">
-                    <span className="text-lg">Request a Demo</span>
-                    <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                  
-                  <button className="group px-10 py-5 bg-white/5 backdrop-blur-xl border-2 border-white/20 text-white font-bold rounded-full hover:bg-white/10 hover:border-white/30 transition-all flex items-center gap-3">
-                    <Sparkles className="w-5 h-5" />
-                    <span>Explore Products</span>
-                  </button>
+                  <h3 className="text-lg font-bold text-white mb-2">
+                    Agentic Employee AI
+                  </h3>
+                  <p className="text-sm text-blue-100 mb-6">
+                    Supercharge every employee
+                  </p>
+
+                  {/* Employee Icon with Image Placeholder */}
+                  <div className="flex items-center justify-center h-16">
+                    <div
+                      className="w-full h-full rounded-2xl flex items-center justify-center"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+                    >
+                      <User className="w-12 h-12 text-white opacity-50" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Operator Card */}
+                <div
+                  className="backdrop-blur-xl rounded-3xl p-6 border transition-all duration-300 hover:scale-105 flex flex-col"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    borderColor: "rgba(255, 255, 255, 0.2)",
+                  }}
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">
+                    Agentic Operator
+                  </h3>
+                  <p className="text-sm text-blue-100 mb-4">
+                    The next step in human-AI collaboration
+                  </p>
+
+                  <div className="mt-auto flex items-center justify-end">
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+                    >
+                      <Zap className="w-5 h-5 text-white" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Online Banking Card - Full Width */}
+                <div
+                  className="col-span-2 backdrop-blur-xl rounded-3xl p-6 border transition-all duration-300 hover:scale-105"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    borderColor: "rgba(255, 255, 255, 0.2)",
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">
+                        Agentic Online Banking
+                      </h3>
+                      <p className="text-sm text-blue-100">
+                        The new era of online banking
+                      </p>
+                    </div>
+                    <div
+                      className="w-16 h-16 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.15)" }}
+                    >
+                      <Globe className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
       </div>
+
+      {/* Bottom Section - Educational Hub */}
+      <div className="bg-white py-8">
+        <div className="container mx-auto px-6">
+          <div
+            className="max-w-7xl mx-auto"
+            style={{ position: "relative", marginTop: "-60px" }}
+          >
+            <div
+              className="backdrop-blur-xl rounded-3xl p-6 lg:p-8 border shadow-xl hover:shadow-2xl transition-all duration-300 bg-no-repeat bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  "url('https://uploads.superbot.one/site-static/files/shares/testimonial-bg-1-light-v1.png')",
+                borderColor: "#e2e8f0",
+              }}
+            >
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+                {/* Left - Bot Icon and Text */}
+                <div className="flex items-center gap-4">
+                  {/* Bot Icon */}
+                  <div className="relative flex-shrink-0">
+                    <div className="w-20 h-20 rounded-2xl flex items-center justify-center">
+                      <img
+                        src="https://d3lci9op0pb52q.cloudfront.net/site-static/files/shares/request-demo.webp"
+                        alt="Superbot AI"
+                        className="w-50 h-50 object-contain animate-bounce-slow"
+                      />
+                    </div>
+
+                    {/* Speech Bubble */}
+                    <div className="absolute -top-2 -right-2 px-3 py-1 rounded-full text-xs font-bold shadow-lg bg-[#fdcb16] text-black">
+                      Hi there!
+                    </div>
+                  </div>
+
+                  {/* Text */}
+                  <div>
+                    <div
+                      className="text-sm font-semibold mb-1"
+                      style={{ color: "#64748b" }}
+                    >
+                      Not All AI is Equal
+                    </div>
+                    <h3
+                      className="text-xl lg:text-2xl font-black"
+                      style={{ color: "#4591ce" }}
+                    >
+                      Drive your Business & Boost your Customer Experience with
+                      a next-gen calling solution!
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Right - CTA Button */}
+                <button
+                  className="px-8 py-4 rounded-full font-bold text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 whitespace-nowrap"
+                  style={{ backgroundColor: "#fdcb16" }}
+                >
+                  Explore the Product
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes pulse {
+          0% {
+            transform: scaleY(0.5);
+            opacity: 0.5;
+          }
+          100% {
+            transform: scaleY(1);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </>
   );
-};
-
-export default HeroSection;
+}
